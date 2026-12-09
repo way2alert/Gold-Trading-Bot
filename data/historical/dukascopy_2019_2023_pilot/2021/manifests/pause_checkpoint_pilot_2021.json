@@ -1,0 +1,16 @@
+{
+  "status": "IN_PROGRESS",
+  "pause_reason": null,
+  "updated_at_utc": "2026-12-03T18:41:35.744999+00:00",
+  "acquisition_period": "2021-01-11 to 2021-01-15",
+  "symbol": "XAUUSD",
+  "year_label": "pilot_2021",
+  "current_day_index": 5,
+  "total_days": 5,
+  "last_completed_date": "2021-01-15",
+  "resume_next_date": "2021-01-15",
+  "planned_requests": 10,
+  "total_requests": 10,
+  "bid_candles_so_far": 6839,
+  "ask_candles_so_far": 6839
+}

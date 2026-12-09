@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables & secrets
+.env
+*.env
+*.pem
+*.key
+*.token
+
+# Local storage and runtime databases
+*.db
+*.sqlite
+*.sqlite3
+data/storage/*.db
+data/storage/*.sqlite
+data/storage/*.sqlite3
+
+# Logs and runtime artifacts
+logs/
+*.log
+*.tmp
+
+# Runtime locks, process states & telemetry
+*.lock
+data/*.lock
+data/*telemetry*.json
+data/sifting_24h_telemetry.json
+
+# Raw binary Dukascopy data (bi5 cache)
+data/historical/dukascopy_raw/
+data/historical/**/raw_bi5/
+*.bi5
+
+# OS generated
+.DS_Store
+Thumbs.db
+desktop.ini
+
+*.db-shm
+*.db-wal
+setup_git.py
+prepare_git.py
+commit_and_push.py
+
+# Legacy PC2 transfer staging archives (kept on disk, untracked)
+transfer_staging/
+STAGE_2B_PC1_TRANSFER.zip
+
+# Large Dukascopy historical archives, CSVs & bi5 binaries (kept on disk, excluded from Git bloat)
+.dukascopy-cache/
+data/raw_2019_2023/
+data/historical/dukascopy_*/normalized_csv/
+data/historical/dukascopy_*/raw_bi5/
+data/historical/dukascopy_*/manifests/
+data/historical/dukascopy_archive/
+data/historical/dukascopy_pilot/
+data/historical/backtest_results/*/*_equity_curve.csv
+data/historical/backtest_results/*/*_rejections.csv
+
+# Runtime paper caches, demo runs & audit dumps
+data/paper_trading_warmup_cache.json
+data/paper_demo_e4/
+audit_reports/
+*.zip

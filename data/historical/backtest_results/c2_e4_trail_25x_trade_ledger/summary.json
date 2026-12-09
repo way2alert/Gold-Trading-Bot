@@ -1,0 +1,25 @@
+{
+  "warmup_first_ready_2016": {
+    "first_ready_utc": "2016-10-11T00:59:00+00:00"
+  },
+  "2016_post_warmup_trades": 10,
+  "2016_post_warmup_pnl": 75.11,
+  "2017_2025_trades": 372,
+  "2017_2025_pnl": 3049.5,
+  "2026_trades": 26,
+  "2026_pnl": 538.07,
+  "total_exported_trades": 408,
+  "pnl_by_exit_year_17_25": {
+    "2017": 417.36,
+    "2018": 163.51,
+    "2019": 253.36,
+    "2020": 73.23,
+    "2021": -259.95,
+    "2022": 225.45,
+    "2023": 469.29,
+    "2024": 485.58,
+    "2025": 1221.67
+  },
+  "trades_csv": "F:\\Ibrahim\\Xauusd_Algo-main\\data\\historical\\backtest_results\\c2_e4_trail_25x_trade_ledger\\c2_e4_trail_25x_all_trades_2016_2026.csv",
+  "monthly_csv": "F:\\Ibrahim\\Xauusd_Algo-main\\data\\historical\\backtest_results\\c2_e4_trail_25x_trade_ledger\\c2_e4_trail_25x_monthly_summary_2016_2026.csv"
+}

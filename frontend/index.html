@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XAUUSD AI TRADER v2.1 — Full Trading Terminal (Paper Simulation)</title>
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="terminal-header">
+    <div class="brand-section">
+      <div class="brand-title">
+        <span style="color: var(--color-amber);">&#9650;</span>
+        <span>XAUUSD AI TRADER</span>
+        <span style="font-size: 11px; color: var(--text-muted);">v2.1</span>
+      </div>
+      <span class="badge badge-sim">&#9875; PAPER SIMULATION ONLY</span>
+      <span class="badge badge-warning">&#9888; BROKER SPECS UNVERIFIED</span>
+    </div>
+
+    <div class="header-status-strip">
+      <div class="status-indicator">
+        <div id="ws-status-dot" class="status-dot"></div>
+        <span id="ws-status-text">TELEMETRY: CONNECTING</span>
+      </div>
+      <div>FEED: <span id="feed-status-text" class="metric-value">DISCONNECTED</span> (<span id="feed-latency-text">--ms</span>)</div>
+      <div id="utc-clock">---- -- -- --:--:-- UTC</div>
+    </div>
+
+    <div class="header-controls">
+      <button id="btn-auth-key" class="btn btn-outline btn-sm">&#128273; Auth: Not Set</button>
+      <button id="btn-emergency-halt" class="btn btn-danger">&#9888; EMERGENCY HALT</button>
+    </div>
+  </header>
+
+  <!-- Workspace Navigation Bar -->
+  <nav class="workspace-nav" aria-label="Dashboard Workspaces">
+    <div class="workspace-tabs">
+      <button class="ws-tab-btn active" data-tab="tab-overview">Overview &amp; Trading</button>
+      <button class="ws-tab-btn" data-tab="tab-history">Positions &amp; History</button>
+      <button class="ws-tab-btn" data-tab="tab-risk">Risk &amp; Breakers</button>
+      <button class="ws-tab-btn" data-tab="tab-analytics">Analytics &amp; Backtest</button>
+      <button class="ws-tab-btn" data-tab="tab-system">System Health &amp; Logs</button>
+      <button class="ws-tab-btn" data-tab="tab-config">Configuration</button>
+    </div>
+    <div style="font-size: 11px; color: var(--text-secondary); font-family: var(--font-mono);">
+      Strategy: <strong id="header-active-strategy" style="color:#fff;">Candidate C (H1/M15)</strong> | Observation: <span id="nav-obs-progress" class="badge badge-neutral">0 / 60</span>
+    </div>
+  </nav>
+
+  <!-- Main Terminal Body -->
+  <main class="terminal-container">
+
+    <!-- Persistent Top Strip: System, Live Market, Candidate C Status, Account Snapshot -->
+    <section class="grid-cols-4">
+      <!-- Card 1: System Status -->
+      <div class="terminal-card">
+        <div class="card-header">
+          <span class="card-title">System Status</span>
+          <span id="system-status-badge" class="badge badge-success">RUNNING (PAPER)</span>
+        </div>
+        <div class="card-body">
+          <div class="metric-row">
+            <span class="metric-label">Execution Engine:</span>
+            <span class="metric-value">PaperBroker v2.1</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Daemon State:</span>
+            <span id="hdr-daemon-state" class="metric-value">Checking...</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Access Boundary:</span>
+            <span class="metric-value">127.0.0.1 (Localhost)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Live Market Screen (Screen B Summary) -->
+      <div class="terminal-card">
+        <div class="card-header">
+          <span class="card-title">Live Market (XAUUSD)</span>
+          <span id="market-provenance-badge" class="badge badge-neutral">UNAVAILABLE</span>
+        </div>
+        <div class="card-body">
+          <div class="metric-row">
+            <span class="metric-label">BID / ASK:</span>
+            <span class="metric-value metric-lg">
+              <span id="bid-price" class="val-positive">--.--</span>
+              <span style="color:var(--text-muted); font-size:13px;">/</span>
+              <span id="ask-price">--.--</span>
+            </span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Spread / Freq:</span>
+            <span class="metric-value"><span id="spread-points">-- pts</span> | <span id="quote-frequency">-- Hz</span></span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Age (Raw) / Stamp:</span>
+            <span class="metric-value" style="font-size:11px;"><span id="quote-age-raw">-- ms</span> @ <span id="quote-timestamp">--:--:--</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Active Strategy Signal Card (Screen D Summary) -->
+      <div class="terminal-card">
+        <div class="card-header">
+          <span id="signal-card-title" class="card-title">Candidate C Signal</span>
+          <span id="signal-candidate-badge" class="badge badge-neutral">WAIT</span>
+        </div>
+        <div class="card-body">
+          <div class="metric-row">
+            <span class="metric-label">H1 Trigger / M15 Confirm:</span>
+            <span class="metric-value"><span id="sig-h1-brief">--</span> / <span id="sig-m15-brief">--</span></span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">H1 ATR14 (Convention B):</span>
+            <span id="ind-atr-sltp" class="metric-value">ATR -- (SL 1.5x / TP 3.0x)</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Last Evaluation:</span>
+            <span id="signal-time" class="metric-value">Awaiting H1 Close</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: AI Intervention Policy & Account Quick View -->
+      <div class="terminal-card">
+        <div class="card-header">
+          <span class="card-title">Strategy Governance</span>
+          <span class="badge badge-sim">DETERMINISTIC ONLY</span>
+        </div>
+        <div class="card-body">
+          <div class="metric-row">
+            <span class="metric-label">AI / LLM Intervention:</span>
+            <span class="badge badge-neutral">DISABLED</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Risk Cap / Daily Cap:</span>
+            <span class="metric-value">0.50% / 1.50% (3/day)</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Spread Gate / Stale Gate:</span>
+            <span class="metric-value">80 pts / 3000 ms</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: OVERVIEW & TRADING (Screens A, B, C, D, E, F, G)                -->
+    <!-- ===================================================================== -->
+    <div id="tab-overview" class="workspace-section active">
+
+      <!-- Screen A: Overview Dashboard -->
+      <section class="terminal-card">
+        <div class="card-header">
+          <span class="card-title">&#128176; Screen A — Paper Account Overview</span>
+          <span class="badge badge-neutral">Primary Paper Ledger</span>
+        </div>
+        <div class="grid-cols-4">
+          <div class="form-group">
+            <span class="metric-label">Account Balance (Starting)</span>
+            <span id="metric-starting-balance" class="metric-value metric-lg">$10,000.00</span>
+            <span id="metric-account-balance" style="font-size: 11px; color: var(--text-secondary);">Settled: $10,000.00</span>
+          </div>
+          <div class="form-group">
+            <span class="metric-label">Current Equity</span>
+            <span id="metric-current-equity" class="metric-value metric-lg">$10,000.00</span>
+            <span id="metric-available-balance" style="font-size: 11px; color: var(--text-secondary);">Available: $10,000.00</span>
+          </div>
+          <div class="form-group">
+            <span class="metric-label">Realized / Unrealized P&amp;L</span>
+            <span id="metric-realized-pnl" class="metric-value metric-lg val-positive">+$0.00</span>
+            <span id="metric-unrealized-pnl" style="font-size: 11px; color: var(--text-secondary);">Unrealized: $0.00</span>
+          </div>
+          <div class="form-group">
+            <span class="metric-label">Daily Drawdown / Limit</span>
+            <span id="metric-daily-dd-pct" class="metric-value metric-lg">0.00% / 1.50%</span>
+            <div class="progress-track">
+              <div id="metric-daily-dd-bar" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-cols-4" style="border-top: 1px solid var(--border-color); padding-top: 10px; margin-top: 4px;">
+          <div class="metric-row">
+            <span class="metric-label">Daily Net P&amp;L:</span>
+            <span id="metric-daily-pnl" class="metric-value val-positive">+$0.00</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Daily Trades Quota:</span>
+            <span id="metric-daily-trades" class="metric-value">0 / 3</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Consecutive Losses:</span>
+            <span id="metric-consecutive-losses" class="metric-value">0 / 2</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Paper Win Rate / Return:</span>
+            <span id="metric-account-perf" class="metric-value">0.0% (0.00%)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen C (Interactive Chart) + Screen D (Candidate C Strategy Panel) -->
+      <section class="grid-cols-2" style="grid-template-columns: 1.65fr 1fr;">
+        <!-- Screen C: Interactive Trading Chart -->
+        <div class="terminal-card">
+          <div class="card-header chart-toolbar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="card-title">&#128200; Screen C — Interactive Candlestick Chart</span>
+              <span id="chart-source-badge" class="badge badge-neutral">LOADING</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <div class="tabs-nav" style="border:none; padding:0;">
+                <button class="tab-btn chart-tf-btn" data-tf="M1">M1</button>
+                <button class="tab-btn chart-tf-btn" data-tf="M5">M5</button>
+                <button class="tab-btn chart-tf-btn active" data-tf="M15">M15</button>
+                <button class="tab-btn chart-tf-btn" data-tf="H1">H1</button>
+                <button class="tab-btn chart-tf-btn" data-tf="H4">H4</button>
+              </div>
+              <select id="chart-source-select" class="form-control" style="padding:3px 6px; font-size:11px;">
+                <option value="auto">Auto (Live / Historical)</option>
+                <option value="live">Live Buffer Only</option>
+                <option value="historical">Historical Dataset</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="chart-ohlc-readout" class="ohlc-readout">
+            <span>Hover chart for OHLCV inspection</span>
+          </div>
+
+          <div class="candlestick-container">
+            <canvas id="chart-candlestick" class="terminal-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Screen D: Active Strategy Signal Panel -->
+        <div class="terminal-card">
+          <div class="card-header">
+            <span id="strategy-panel-title" class="card-title">&#127919; Screen D — Candidate C Signal Engine</span>
+            <span id="strategy-panel-verdict" class="badge badge-neutral">WAIT</span>
+          </div>
+          <div class="card-body">
+            <div class="metric-row">
+              <span class="metric-label">H1 Trigger Status (EMA 20/50/200):</span>
+              <span id="ind-h1-trend" class="metric-value">Awaiting bars</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">M15 Confirmation (EMA 200):</span>
+              <span id="ind-m15-confirm" class="metric-value">Awaiting bars</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">H1 Warm-Up Progress:</span>
+              <span id="ind-h1-warmup" class="metric-value">0 / 200</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">RSI 14 / ADX 14 (&ge; 22):</span>
+              <span class="metric-value"><span id="ind-rsi-14">--</span> / <span id="ind-adx-14">--</span></span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">MACD Hist / H1 ATR14:</span>
+              <span class="metric-value"><span id="ind-macd">--</span> | <span id="ind-h1-atr">--</span></span>
+            </div>
+            <div style="font-size:11px; color:var(--text-secondary); background:var(--bg-secondary); padding:8px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+              <strong>Explanation:</strong> <span id="strategy-explanation">Awaiting H1 candle completion.</span>
+            </div>
+            <div class="form-label" style="margin-top:4px;">Rejection Reasons / Rule Matrix</div>
+            <div id="strategy-rule-list" class="rule-list">
+              <div class="empty-state" style="padding:10px;">No H1 evaluation recorded in current session yet.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen E (Trade Preview) + Screen F (Isolated Paper Sandbox Trading) -->
+      <section class="grid-cols-2">
+        <!-- Screen E: Trade Preview Panel -->
+        <div class="terminal-card">
+          <div class="card-header">
+            <span class="card-title">&#128269; Screen E — Trade Preview (RiskManager &amp; Convention B)</span>
+            <span id="preview-validation-badge" class="badge badge-neutral">NOT EVALUATED</span>
+          </div>
+          <div class="grid-cols-3">
+            <div class="form-group">
+              <label class="form-label">Direction</label>
+              <select id="preview-direction" class="form-control">
+                <option value="BUY">BUY (Enter ASK / Exit BID)</option>
+                <option value="SELL">SELL (Enter BID / Exit ASK)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Custom SL (Optional)</label>
+              <input type="number" step="0.01" id="preview-sl-input" class="form-control" placeholder="Auto: 1.5x H1 ATR">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Custom TP (Optional)</label>
+              <input type="number" step="0.01" id="preview-tp-input" class="form-control" placeholder="Auto: 3.0x H1 ATR">
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <button id="btn-run-preview" class="btn btn-primary">&#9881; Compute Server Preview</button>
+            <span style="font-size:11px; color:var(--text-muted);">Uses actual RiskManager &amp; SimulationSizingModel</span>
+          </div>
+          <div class="grid-cols-2" style="background:var(--bg-secondary); padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+            <div class="metric-row"><span class="metric-label">Entry Price:</span><span id="prev-entry" class="metric-value">--</span></div>
+            <div class="metric-row"><span class="metric-label">Position Size:</span><span id="prev-lots" class="metric-value">-- lots</span></div>
+            <div class="metric-row"><span class="metric-label">Stop Loss:</span><span id="prev-sl" class="metric-value val-negative">--</span></div>
+            <div class="metric-row"><span class="metric-label">Est. Monetary Risk:</span><span id="prev-risk-usd" class="metric-value">--</span></div>
+            <div class="metric-row"><span class="metric-label">Take Profit:</span><span id="prev-tp" class="metric-value val-positive">--</span></div>
+            <div class="metric-row"><span class="metric-label">Effective Risk %:</span><span id="prev-risk-pct" class="metric-value">--% / 0.50%</span></div>
+            <div class="metric-row"><span class="metric-label">Spread Gate:</span><span id="prev-spread" class="metric-value">-- pts</span></div>
+            <div class="metric-row"><span class="metric-label">Validation:</span><span id="prev-status-msg" class="metric-value" style="font-size:11px;">Run preview</span></div>
+          </div>
+        </div>
+
+        <!-- Screen F: Paper Trading Panel (PAPER SANDBOX ONLY) -->
+        <div class="terminal-card">
+          <div class="card-header">
+            <span class="card-title">&#128221; Screen F — Manual Paper Trading</span>
+            <span class="badge badge-warning">PAPER SANDBOX ONLY</span>
+          </div>
+          <div class="alert-banner sandbox">
+            <span><strong>ISOLATION GUARD:</strong> Manual BUY/SELL orders execute strictly in isolated <code>data/paper_sandbox.db</code>. Candidate C observation (<code>data/paper_trading.db</code>, 0/60) is NEVER touched. All orders pass FeedMonitor, 80-pt spread gate, RiskManager, and PaperBroker.</span>
+          </div>
+          <div class="grid-cols-2">
+            <div class="metric-row"><span class="metric-label">Sandbox Equity:</span><span id="sandbox-equity" class="metric-value">$10,000.00</span></div>
+            <div class="metric-row"><span class="metric-label">Sandbox Trades Today:</span><span id="sandbox-trades-today" class="metric-value">0 / 3</span></div>
+          </div>
+          <div style="display:flex; gap:12px;">
+            <button id="btn-sandbox-buy" class="btn btn-buy" style="flex:1;" disabled>&#9650; Sandbox BUY (Preview First)</button>
+            <button id="btn-sandbox-sell" class="btn btn-sell" style="flex:1;" disabled>&#9660; Sandbox SELL (Preview First)</button>
+          </div>
+          <div id="sandbox-gate-reason" style="font-size:11px; color:var(--text-secondary);">
+            Manual order buttons remain disabled until feed is ONLINE and server trade preview is approved.
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen G: Open Positions (Primary & Sandbox) -->
+      <section class="grid-cols-2">
+        <div class="terminal-card">
+          <div class="card-header">
+            <span class="card-title">&#128203; Screen G — Primary Open Paper Position (Candidate C)</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span class="badge badge-sim">Max 1 Open Position</span>
+              <button id="btn-close-primary-pos" class="btn btn-danger btn-sm" style="display:none;">Close Primary Position</button>
+            </div>
+          </div>
+          <div class="card-body" id="active-position-body">
+            <div class="empty-state">&#9875; No active primary paper positions.</div>
+          </div>
+        </div>
+
+        <div class="terminal-card">
+          <div class="card-header">
+            <span class="card-title">&#128203; PAPER SANDBOX Open Position</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span class="badge badge-warning">ISOLATED SANDBOX</span>
+              <button id="btn-close-sandbox-pos" class="btn btn-danger btn-sm" style="display:none;">Close Sandbox Position</button>
+            </div>
+          </div>
+          <div class="card-body" id="sandbox-active-position-body">
+            <div class="empty-state">&#9875; No active PAPER SANDBOX positions.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: POSITIONS & TRADE HISTORY (Screen H)                           -->
+    <!-- ===================================================================== -->
+    <div id="tab-history" class="workspace-section">
+      <section class="terminal-card">
+        <div class="card-header">
+          <span class="card-title">&#128337; Screen H — Closed Paper Positions &amp; Friction Accounting</span>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <span id="trade-history-count" style="font-size: 11px; color: var(--text-secondary);">Total: 0</span>
+            <button id="btn-history-prev" class="btn btn-outline btn-sm">&larr; Prev</button>
+            <span id="history-page-label" style="font-size: 11px; color: var(--text-muted);">Page 1</span>
+            <button id="btn-history-next" class="btn btn-outline btn-sm">Next &rarr;</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="terminal-table">
+            <thead>
+              <tr>
+                <th>Trade ID</th>
+                <th>Opened (UTC)</th>
+                <th>Closed (UTC)</th>
+                <th>Dir</th>
+                <th>Size</th>
+                <th>Entry</th>
+                <th>Exit</th>
+                <th>SL / TP</th>
+                <th>Costs &amp; Spread</th>
+                <th>Net P&amp;L</th>
+                <th>Exit Reason</th>
+              </tr>
+            </thead>
+            <tbody id="trade-history-body">
+              <tr><td colspan="11" class="empty-state">Loading trade history...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="terminal-card">
+        <div class="card-header">
+          <span class="card-title">&#128221; PAPER SANDBOX Closed Trades (Isolated Ledger)</span>
+          <span class="badge badge-warning">PAPER SANDBOX</span>
+        </div>
+        <div class="table-responsive">
+          <table class="terminal-table">
+            <thead>
+              <tr>
+                <th>Trade ID</th>
+                <th>Dir</th>
+                <th>Lots</th>
+                <th>Entry</th>
+                <th>Exit</th>
+                <th>Net P&amp;L</th>
+                <th>Exit Reason</th>
+                <th>Closed (UTC)</th>
+              </tr>
+            </thead>
+            <tbody id="sandbox-history-body">
+              <tr><td colspan="8" class="empty-state">No closed sandbox trades yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: RISK MANAGEMENT & CIRCUIT BREAKERS (Screen I)                  -->
+    <!-- ===================================================================== -->
+    <div id="tab-risk" class="workspace-section">
+      <section class="grid-cols-2">
+        <div class="terminal-card">
+          <div class="card-header">
+            <span class="card-title">&#128737; Screen I — Frozen Risk Parameters (Read-Only)</span>
+            <span class="badge badge-neutral">IMMUTABLE</span>
+          </div>
+          <div id="risk-frozen-rules" class="card-body">
+            <div class="empty-state">Loading risk configuration...</div>
+          </div>
+        </div>
+
+        <div class="terminal-card">
+          <div class="card-header">
+            <span class="card-title">&#128202; Current Risk Utilization &amp; Recent Rejections</span>
+            <span class="badge badge-sim">FAIL-CLOSED</span>
+          </div>
+          <div id="risk-utilization-body" class="card-body"></div>
+          <div class="form-label">Recent Rejection Explanations</div>
+          <div id="risk-rejections-list" class="rule-list">
+            <div class="empty-state" style="padding:10px;">No recent rejections.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="terminal-card">
+        <div class="card-header">
+          <span class="card-title">&#128737; Safety Circuit Breakers (7 Persistent SQLite Protections)</span>
+          <span class="badge badge-success">Persistent SQLite State</span>
+        </div>
+        <div class="breaker-grid" id="breaker-grid">
+          <div class="empty-state">Loading circuit breaker states...</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: ANALYTICS & BACKTESTING (Screen J)                             -->
+    <!-- ===================================================================== -->
+    <div id="tab-analytics" class="workspace-section">
+      <section class="terminal-card">
+        <div class="card-header">
+          <span class="card-title">&#128202; Screen J — Live Paper Simulation Analytics (Actual DB Records)</span>
+          <span class="badge badge-sim">LIVE PAPER SIMULATION ONLY</span>
+        </div>
+        <div id="paper-analytics-grid" class="grid-cols-4">
+          <div class="empty-state">Loading live paper performance metrics...</div>
+        </div>
+        <div class="grid-cols-2" style="margin-top:8px;">
+          <div class="terminal-card" style="padding:10px;">
+            <div style="font-size:11px; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">PAPER EQUITY CURVE ($)</div>
+            <div class="chart-container"><canvas id="chart-paper-equity" class="terminal-chart"></canvas></div>
+          </div>
+          <div class="terminal-card" style="padding:10px;">
+            <div style="font-size:11px; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">PAPER DRAWDOWN CURVE (%)</div>
+            <div class="chart-container"><canvas id="chart-paper-drawdown" class="terminal-chart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="terminal-card">
+        <div class="card-header">
+          <span class="card-title">&#128218; Historical Backtest Baseline (2024–2025 Dukascopy BID/ASK)</span>
+          <span class="badge badge-warning">HISTORICAL BACKTEST — SEPARATE FROM PAPER</span>
+        </div>
+        <div id="historical-baseline-body" class="card-body">
+          <div class="empty-state">Loading historical baseline comparison...</div>
+        </div>
+      </section>
+
+      <!-- Phase 8-10: 60-Day Observation & Strategy Decision Scorecard -->
+      <section class="terminal-card">
+        <div class="card-header">
+          <span class="card-title">&#128203; 60-Day Observation &amp; Strategy Decision Scorecard (Phase 8–10)</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span id="decision-outcome-badge" class="badge badge-warning">CONDITIONAL_GO</span>
+            <span id="decision-live-guard-badge" class="badge badge-danger">LIVE EXECUTION PROHIBITED</span>
+          </div>
+        </div>
+        <div id="obs-campaign-monitor-panel" style="margin-bottom:10px;">
+          <div class="empty-state">Loading live 60-day campaign monitor...</div>
+        </div>
+        <div id="obs-lifecycle-grid" class="grid-cols-4">
+          <div class="empty-state">Loading 60-day observation status...</div>
+        </div>
+        <div id="stat-eval-grid" class="grid-cols-4" style="margin-top:8px; border-top:1px solid var(--border-color); padding-top:8px;">
+          <div class="empty-state">Loading statistical evaluation...</div>
+        </div>
+        <div id="decision-recommendations-box" style="margin-top:8px;"></div>
+        <div class="table-responsive" style="margin-top:10px;">
+          <table class="terminal-table">
+            <thead>
+              <tr>
+                <th>Gate ID</th>
+                <th>Decision Criterion</th>
+                <th>Observed Value</th>
+                <th>Required Threshold</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="decision-gates-body">
+              <tr><td colspan="5" class="empty-state">Loading 6-gate evaluation matrix...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="form-label" style="margin-top:12px;">Daily Observation Audit Log (60-Day Tracker)</div>
+        <div class="table-responsive scroll-table" style="margin-top:6px;">
+          <table class="terminal-table">
+            <thead>
+              <tr>
+                <th>Date (UTC)</th>
+                <th>Day #</th>
+                <th>Status</th>
+                <th>Feed</th>
+                <th>Source</th>
+                <th>Valid 60d?</th>
+                <th>Quotes</th>
+                <th>M1 / M15 / H1</th>
+                <th>Signals / Trades</th>
+                <th>Realized P&amp;L (DD)</th>
+                <th>Avg / Max Spread</th>
+                <th>Notes &amp; Signals</th>
+              </tr>
+            </thead>
+            <tbody id="obs-daily-audit-body">
+              <tr><td colspan="12" class="empty-state">Loading daily observation audit rows...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Existing Interactive Historical Backtesting Centre -->
+      <section class="terminal-card">
+        <div class="card-header">
+          <span class="card-title">&#9881; Historical Backtesting Runner Centre</span>
+          <div class="tabs-nav">
+            <button id="tab-mode-strategy" class="tab-btn active">HISTORICAL_STRATEGY</button>
+            <button id="tab-mode-synthetic" class="tab-btn">SYNTHETIC_ACCOUNTING</button>
+          </div>
+        </div>
+
+        <div class="grid-cols-3" style="margin-top: 10px;">
+          <div class="form-group">
+            <label class="form-label">Authorized Historical Dataset</label>
+            <select id="bt-dataset-select" class="form-control">
+              <option value="">Loading datasets from data/historical...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Synthetic Candles Count (Demo)</label>
+            <input type="number" id="bt-synthetic-count" class="form-control" value="1500" min="100" max="100000" step="100">
+          </div>
+          <div class="form-group" style="justify-content: flex-end;">
+            <div style="display: flex; gap: 10px; margin-top: auto;">
+              <button id="btn-run-backtest" class="btn btn-primary" style="flex: 1;">&#9658; Launch Backtest</button>
+              <button id="btn-cancel-backtest" class="btn btn-danger" style="display: none;">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 20px; align-items: center; margin-top: 10px; border-top: 1px solid var(--border-color); padding-top: 8px; flex-wrap:wrap;">
+          <label class="form-check">
+            <input type="checkbox" id="bt-opt-traintest" checked>
+            <span>Train / Test Chronological Split (70 / 30)</span>
+          </label>
+          <label class="form-check">
+            <input type="checkbox" id="bt-opt-walkforward">
+            <span>Walk-Forward Multi-Window Stability</span>
+          </label>
+          <label class="form-check">
+            <input type="checkbox" id="bt-opt-sensitivity">
+            <span>ATR SL Parameter Sensitivity Analysis</span>
+          </label>
+        </div>
+
+        <details style="margin-top: 8px;">
+          <summary style="font-size: 11px; color: var(--text-secondary); cursor: pointer;">Direct CSV Content Payload (Optional custom data)</summary>
+          <textarea id="bt-csv-content" class="form-control" placeholder="timestamp,open,high,low,close,volume&#10;2025-01-02 08:00:00,2650.00,2651.00,2649.00,2650.50,100" style="margin-top: 6px;"></textarea>
+        </details>
+
+        <div id="bt-status-panel" style="display: none; margin-top: 12px; background: var(--bg-secondary); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: 600; font-size: 12px;">Backtest Job Execution Status</span>
+            <span id="bt-status-badge" class="badge badge-warning">RUNNING</span>
+          </div>
+          <div class="progress-track" style="margin-top: 8px;">
+            <div id="bt-progress-bar" class="progress-fill" style="width: 10%;"></div>
+          </div>
+          <div id="bt-message" style="font-size: 11px; color: var(--text-secondary); margin-top: 6px;">Simulating candles...</div>
+        </div>
+
+        <div id="bt-results-card" style="display: none; margin-top: 14px; flex-direction: column; gap: 14px;">
+          <div class="card-header">
+            <span class="card-title">&#128202; Performance Evaluation &amp; Integrity Report</span>
+            <button id="btn-toggle-json" class="btn btn-outline btn-sm">View Raw Report JSON</button>
+          </div>
+
+          <div class="grid-cols-4" id="bt-result-metrics"></div>
+          <div id="bt-result-warnings"></div>
+
+          <div class="grid-cols-2" style="margin-top: 10px;">
+            <div class="terminal-card" style="padding: 10px;">
+              <div style="font-size: 11px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">EQUITY CURVE ($)</div>
+              <div class="chart-container"><canvas id="chart-equity" class="terminal-chart"></canvas></div>
+            </div>
+            <div class="terminal-card" style="padding: 10px;">
+              <div style="font-size: 11px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">UNDERWATER DRAWDOWN (%)</div>
+              <div class="chart-container"><canvas id="chart-drawdown" class="terminal-chart"></canvas></div>
+            </div>
+          </div>
+
+          <pre id="bt-json-viewer" style="display: none; background: #080a0d; color: #a5b4fc; padding: 12px; border-radius: var(--radius-sm); font-size: 11px; max-height: 250px; overflow-y: auto;"></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: SYSTEM HEALTH & LOGS (Screens K & L)                           -->
+    <!-- ===================================================================== -->
+    <div id="tab-system" class="workspace-section">
+      <!-- Screen K: System Health -->
+      <section class="terminal-card">
+        <div class="card-header">
+          <span class="card-title">&#128421; Screen K — System Health &amp; Operational Telemetry</span>
+          <span id="health-overall-badge" class="badge badge-success">CHECKING</span>
+        </div>
+        <div id="system-health-grid" class="grid-cols-3">
+          <div class="empty-state">Loading system health diagnostics...</div>
+        </div>
+      </section>
+
+      <!-- Screen L: Application Logs (Redacted) & SQLite Audit Trail -->
+      <section class="terminal-card">
+        <div class="card-header">
+          <span class="card-title">&#128220; Screen L — Application Logs (Secrets Redacted)</span>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <select id="app-log-level-select" class="form-control" style="padding:2px 8px; font-size:11px;">
+              <option value="ALL">All Levels</option>
+              <option value="ERROR">ERROR</option>
+              <option value="WARNING">WARNING</option>
+              <option value="INFO">INFO</option>
+            </select>
+            <button id="btn-refresh-logs" class="btn btn-outline btn-sm">Refresh</button>
+          </div>
+        </div>
+        <div class="table-responsive scroll-table">
+          <table class="terminal-table">
+            <thead>
+              <tr>
+                <th style="width:140px;">Time (UTC)</th>
+                <th style="width:90px;">Level</th>
+                <th style="width:130px;">Module</th>
+                <th>Message</th>
+              </tr>
+            </thead>
+            <tbody id="app-log-body">
+              <tr><td colspan="4" class="empty-state">Loading application logs...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="terminal-card">
+        <div class="card-header">
+          <span class="card-title">&#128220; SQLite Immutable Audit Trail</span>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <select id="audit-category-select" class="form-control" style="padding: 2px 8px; font-size: 11px;">
+              <option value="ALL">All Categories</option>
+              <option value="CONTROL">Controls</option>
+              <option value="ORDER">Orders</option>
+              <option value="SANDBOX_ORDER">Sandbox Orders</option>
+              <option value="RISK">Risk &amp; Breakers</option>
+              <option value="SYSTEM">System &amp; Health</option>
+            </select>
+            <button id="btn-audit-prev" class="btn btn-outline btn-sm">&larr; Prev</button>
+            <span id="audit-page-label" style="font-size: 11px; color: var(--text-muted);">Page 1</span>
+            <button id="btn-audit-next" class="btn btn-outline btn-sm">Next &rarr;</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="terminal-table">
+            <thead>
+              <tr>
+                <th style="width: 110px;">Time (UTC)</th>
+                <th style="width: 100px;">Category</th>
+                <th style="width: 140px;">Action</th>
+                <th style="width: 85px;">Severity</th>
+                <th>Audit Details</th>
+              </tr>
+            </thead>
+            <tbody id="audit-log-body">
+              <tr><td colspan="5" class="empty-state">Loading audit logs...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 6: READ-ONLY CONFIGURATION (Screen M)                             -->
+    <!-- ===================================================================== -->
+    <div id="tab-config" class="workspace-section">
+      <section class="terminal-card">
+        <div class="card-header">
+          <span class="card-title">&#9881; Configuration Interface (Read-Only &amp; Secret-Safe)</span>
+          <span class="badge badge-neutral">NO SECRETS EXPOSED</span>
+        </div>
+        <div id="config-readonly-grid" class="grid-cols-2">
+          <div class="empty-state">Loading configuration summary...</div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Floating Alert Toast -->
+  <div id="floating-toast" class="alert-banner info toast-banner">
+    <span id="floating-toast-text"></span>
+  </div>
+
+  <!-- Modals -->
+
+  <!-- Modal 1: Emergency Halt -->
+  <div id="modal-halt" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="modal-title">&#9888; ENGAGE EMERGENCY HALT</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="alert-banner danger">
+        Engaging Emergency Halt will persist a shutdown lock to SQLite, prevent all new paper entries, and unconditionally liquidate any open paper position.
+      </div>
+      <div class="form-group">
+        <label class="form-label">Operational Justification (Mandatory)</label>
+        <textarea id="halt-reason-input" class="form-control" placeholder="Provide reason for immediate halt..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Operator API Key (Stored in Volatile Memory)</label>
+        <input type="password" id="halt-key-input" class="form-control" placeholder="Enter DASHBOARD_API_KEY">
+      </div>
+      <label class="form-check" style="color: var(--color-red); font-weight: 600;">
+        <input type="checkbox" id="halt-confirm-check">
+        <span>I explicitly confirm engaging emergency halt immediately.</span>
+      </label>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+        <button class="btn btn-outline btn-modal-cancel">Cancel</button>
+        <button id="btn-confirm-halt" class="btn btn-danger">&#9888; Execute Halt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Reset Circuit Breaker -->
+  <div id="modal-reset" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="modal-title">&#9881; Reset Circuit Breaker</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div id="reset-warning-banner" class="alert-banner danger" style="display: none;"></div>
+      <div class="form-group">
+        <label class="form-label">Target Breaker</label>
+        <div id="reset-breaker-name" class="metric-value" style="font-size: 14px; color: #fff;">--</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Audit Reason for Manual Reset (Minimum 5 characters)</label>
+        <textarea id="reset-reason-input" class="form-control" placeholder="Document why this breaker is being safely cleared..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Operator API Key (In-Memory)</label>
+        <input type="password" id="reset-key-input" class="form-control" placeholder="Enter DASHBOARD_API_KEY">
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+        <button class="btn btn-outline btn-modal-cancel">Cancel</button>
+        <button id="btn-confirm-reset" class="btn btn-primary">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: In-Memory Authentication Key -->
+  <div id="modal-auth" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="modal-title">&#128273; Operator Authentication (In-Memory)</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="alert-banner info">
+        API Keys are held strictly in temporary JavaScript memory during the browser session. They are NEVER saved to localStorage, sessionStorage, cookies, or disk.
+      </div>
+      <div class="form-group">
+        <label class="form-label">API Key</label>
+        <input type="password" id="auth-key-input" class="form-control" placeholder="Enter DASHBOARD_API_KEY">
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+        <button class="btn btn-outline btn-modal-cancel">Cancel</button>
+        <button id="btn-save-auth" class="btn btn-primary">Save to Memory</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Paper Sandbox Order Confirmation -->
+  <div id="modal-sandbox-order" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="modal-title">&#128221; Confirm PAPER SANDBOX Order</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="alert-banner sandbox">
+        Simulated order executes strictly in isolated <code>PAPER SANDBOX</code> storage via RiskManager &amp; PaperBroker. Zero live execution.
+      </div>
+      <div id="sandbox-order-summary" style="font-family: var(--font-mono); font-size: 12px; background: var(--bg-secondary); padding: 10px; border-radius: var(--radius-sm);"></div>
+      <div class="form-group">
+        <label class="form-label">Operator API Key (In-Memory)</label>
+        <input type="password" id="sandbox-key-input" class="form-control" placeholder="Enter DASHBOARD_API_KEY">
+      </div>
+      <label class="form-check">
+        <input type="checkbox" id="sandbox-confirm-check">
+        <span>I confirm submitting this simulated order to PAPER SANDBOX.</span>
+      </label>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+        <button class="btn btn-outline btn-modal-cancel">Cancel</button>
+        <button id="btn-confirm-sandbox-order" class="btn btn-primary">Submit Sandbox Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Action Result Feedback -->
+  <div id="modal-result" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span id="result-modal-title" class="modal-title">Action Result</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div id="result-modal-message" style="font-family: var(--font-mono); font-size: 12px; white-space: pre-wrap; line-height: 1.6;"></div>
+      <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
+        <button class="btn btn-outline btn-modal-cancel">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/ws.js"></script>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

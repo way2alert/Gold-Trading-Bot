@@ -1,0 +1,13 @@
+Stop_Scenario,Direction,Stop_Convention,Signal_Time_Bid,Signal_Time_Ask,Signal_Time_Spread,Order_Eligibility_Time,Actual_Entry_Bid_Ask,Entry_Fill_With_Slip,Exact_Stop_Trigger,Actual_Exit_Fill,Distance_Fill_to_Trigger_USD,Distance_Fill_to_Exit_USD,Gross_Cash_Loss_USD,Commission_USD,Final_Net_Cash_Loss_USD,Nominal_Stop_Distance_USD,Overhead_Addition_USD
+Tight Scalp (100 pts),BUY,Symmetric Executable Side (Bid),2500.0,2500.4,0.4,Signal Candle Close (T),2500.00 / 2500.40,2500.45,2499.0,2498.95,1.45,1.5,-1.5,0.05,-1.55,1.0,0.55
+Tight Scalp (100 pts),SELL,Convention A: Symmetric Executable Side (Ask),2500.0,2500.4,0.4,Signal Candle Close (T),2500.00 / 2500.40,2499.95,2501.4,2501.45,1.45,1.5,-1.5,0.05,-1.55,1.0,0.55
+Tight Scalp (100 pts),SELL,Convention B: Raw Bid Reference (deterministic.py),2500.0,2500.4,0.4,Signal Candle Close (T),2500.00 / 2500.40,2499.95,2501.0,2501.05,1.05,1.1,-1.1,0.05,-1.15,1.0,0.15
+Moderate Scalp (150 pts),BUY,Symmetric Executable Side (Bid),2500.0,2500.4,0.4,Signal Candle Close (T),2500.00 / 2500.40,2500.45,2498.5,2498.45,1.95,2.0,-2.0,0.05,-2.05,1.5,0.55
+Moderate Scalp (150 pts),SELL,Convention A: Symmetric Executable Side (Ask),2500.0,2500.4,0.4,Signal Candle Close (T),2500.00 / 2500.40,2499.95,2501.9,2501.95,1.95,2.0,-2.0,0.05,-2.05,1.5,0.55
+Moderate Scalp (150 pts),SELL,Convention B: Raw Bid Reference (deterministic.py),2500.0,2500.4,0.4,Signal Candle Close (T),2500.00 / 2500.40,2499.95,2501.5,2501.55,1.55,1.6,-1.6,0.05,-1.65,1.5,0.15
+2024 Intraday ATR (428 pts),BUY,Symmetric Executable Side (Bid),2500.0,2500.4,0.4,Signal Candle Close (T),2500.00 / 2500.40,2500.45,2495.72,2495.67,4.73,4.78,-4.78,0.05,-4.83,4.28,0.55
+2024 Intraday ATR (428 pts),SELL,Convention A: Symmetric Executable Side (Ask),2500.0,2500.4,0.4,Signal Candle Close (T),2500.00 / 2500.40,2499.95,2504.68,2504.73,4.73,4.78,-4.78,0.05,-4.83,4.28,0.55
+2024 Intraday ATR (428 pts),SELL,Convention B: Raw Bid Reference (deterministic.py),2500.0,2500.4,0.4,Signal Candle Close (T),2500.00 / 2500.40,2499.95,2504.28,2504.33,4.33,4.38,-4.38,0.05,-4.43,4.28,0.15
+2025 Intraday ATR (763 pts),BUY,Symmetric Executable Side (Bid),2500.0,2500.4,0.4,Signal Candle Close (T),2500.00 / 2500.40,2500.45,2492.37,2492.32,8.08,8.13,-8.13,0.05,-8.18,7.63,0.55
+2025 Intraday ATR (763 pts),SELL,Convention A: Symmetric Executable Side (Ask),2500.0,2500.4,0.4,Signal Candle Close (T),2500.00 / 2500.40,2499.95,2508.03,2508.08,8.08,8.13,-8.13,0.05,-8.18,7.63,0.55
+2025 Intraday ATR (763 pts),SELL,Convention B: Raw Bid Reference (deterministic.py),2500.0,2500.4,0.4,Signal Candle Close (T),2500.00 / 2500.40,2499.95,2507.63,2507.68,7.68,7.73,-7.73,0.05,-7.78,7.63,0.15

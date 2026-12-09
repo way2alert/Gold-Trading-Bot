@@ -1,0 +1,191 @@
+{
+  "metadata": {
+    "project": "XAUUSD AI TRADER v2.1",
+    "phase": "Sub-Phase 7.4 \u2014 Step 4A",
+    "timestamp_utc": "2026-11-27T13:01:29.133313Z",
+    "bootstrap_replications": 10000,
+    "confidence_level": 0.95
+  },
+  "datasets": {
+    "2024": {
+      "dataset_name": "2024_Full_Year",
+      "sample_size": 426,
+      "win_count": 146,
+      "loss_count": 280,
+      "win_rate_pct": 34.27,
+      "win_rate_95ci_bootstrap": [
+        29.81,
+        38.73
+      ],
+      "net_profit_factor": 0.731,
+      "net_profit_factor_95ci_bootstrap": [
+        0.5932,
+        0.89
+      ],
+      "mean_net_expectancy_usd": -6.9227,
+      "median_net_expectancy_usd": -36.005,
+      "standard_deviation_usd": 45.206,
+      "standard_error_usd": 2.1902,
+      "parametric_95ci_usd": [
+        -11.2156,
+        -2.6299
+      ],
+      "bootstrap_standard_95ci_usd": [
+        -11.1812,
+        -2.628
+      ],
+      "block_bootstrap_l5_95ci_usd": [
+        -11.4367,
+        -2.4073
+      ],
+      "block_bootstrap_l10_95ci_usd": [
+        -11.773,
+        -1.9294
+      ],
+      "t_statistic": -3.1607,
+      "p_value_zero_expectancy": 0.001574,
+      "distribution_skewness": 0.6589,
+      "distribution_kurtosis_raw": 1.5801,
+      "distribution_excess_kurtosis": -1.4199,
+      "autocorrelations": {
+        "lag_1": 0.0241,
+        "lag_2": 0.0185,
+        "lag_3": 0.0123,
+        "lag_4": 0.0883,
+        "lag_5": -0.0086
+      },
+      "ljung_box_q_statistic_lag5": 3.8669,
+      "durbin_watson_statistic": 1.9492,
+      "annualized_sharpe_ratio": -3.1644,
+      "deflated_sharpe_ratio": {
+        "estimated_trials_tested": 50,
+        "expected_max_sharpe_null": 1.3889,
+        "sharpe_standard_error": 0.1033,
+        "dsr_z_score": -44.0698,
+        "dsr_confidence_level": 0.0,
+        "verdict": "REJECT_SKILL_HYPOTHESIS (Observed Sharpe is negative and statistically indistinguishable from noise under multiple testing)"
+      },
+      "forensic_independence_evaluation": "Durbin-Watson is 1.9492 and lag-1 autocorrelation is 0.0241. While this confirms absence of linear lag-1 autoregressive serial correlation in trade returns, it does NOT demonstrate nonlinear independence. Trade outcomes remain tightly clustered during regime transitions and market hours, as evidenced by consecutive-loss lockouts triggering on 82% of days."
+    },
+    "2025": {
+      "dataset_name": "2025_Full_Year",
+      "sample_size": 429,
+      "win_count": 154,
+      "loss_count": 275,
+      "win_rate_pct": 35.9,
+      "win_rate_95ci_bootstrap": [
+        31.47,
+        40.33
+      ],
+      "net_profit_factor": 0.8698,
+      "net_profit_factor_95ci_bootstrap": [
+        0.7092,
+        1.0534
+      ],
+      "mean_net_expectancy_usd": -3.6124,
+      "median_net_expectancy_usd": -39.96,
+      "standard_deviation_usd": 53.372,
+      "standard_error_usd": 2.5768,
+      "parametric_95ci_usd": [
+        -8.663,
+        1.4382
+      ],
+      "bootstrap_standard_95ci_usd": [
+        -8.6301,
+        1.3702
+      ],
+      "block_bootstrap_l5_95ci_usd": [
+        -8.9265,
+        1.8665
+      ],
+      "block_bootstrap_l10_95ci_usd": [
+        -9.3661,
+        2.3074
+      ],
+      "t_statistic": -1.4019,
+      "p_value_zero_expectancy": 0.160954,
+      "distribution_skewness": 0.5972,
+      "distribution_kurtosis_raw": 1.4004,
+      "distribution_excess_kurtosis": -1.5996,
+      "autocorrelations": {
+        "lag_1": 0.0473,
+        "lag_2": 0.0695,
+        "lag_3": 0.003,
+        "lag_4": -0.025,
+        "lag_5": 0.1378
+      },
+      "ljung_box_q_statistic_lag5": 11.6122,
+      "durbin_watson_statistic": 1.903,
+      "annualized_sharpe_ratio": -1.3986,
+      "deflated_sharpe_ratio": {
+        "estimated_trials_tested": 50,
+        "expected_max_sharpe_null": 1.3889,
+        "sharpe_standard_error": 0.0689,
+        "dsr_z_score": -40.4656,
+        "dsr_confidence_level": 0.0,
+        "verdict": "REJECT_SKILL_HYPOTHESIS (Observed Sharpe is negative and statistically indistinguishable from noise under multiple testing)"
+      },
+      "forensic_independence_evaluation": "Durbin-Watson is 1.9030 and lag-1 autocorrelation is 0.0473. While this confirms absence of linear lag-1 autoregressive serial correlation in trade returns, it does NOT demonstrate nonlinear independence. Trade outcomes remain tightly clustered during regime transitions and market hours, as evidenced by consecutive-loss lockouts triggering on 82% of days."
+    },
+    "Combined": {
+      "dataset_name": "Combined_2024_2025",
+      "sample_size": 855,
+      "win_count": 300,
+      "loss_count": 555,
+      "win_rate_pct": 35.09,
+      "win_rate_95ci_bootstrap": [
+        31.93,
+        38.25
+      ],
+      "net_profit_factor": 0.8033,
+      "net_profit_factor_95ci_bootstrap": [
+        0.6943,
+        0.9227
+      ],
+      "mean_net_expectancy_usd": -5.2617,
+      "median_net_expectancy_usd": -37.18,
+      "standard_deviation_usd": 49.4709,
+      "standard_error_usd": 1.6919,
+      "parametric_95ci_usd": [
+        -8.5778,
+        -1.9457
+      ],
+      "bootstrap_standard_95ci_usd": [
+        -8.5873,
+        -1.9686
+      ],
+      "block_bootstrap_l5_95ci_usd": [
+        -8.7708,
+        -1.7905
+      ],
+      "block_bootstrap_l10_95ci_usd": [
+        -9.0138,
+        -1.3301
+      ],
+      "t_statistic": -3.11,
+      "p_value_zero_expectancy": 0.001871,
+      "distribution_skewness": 0.6432,
+      "distribution_kurtosis_raw": 1.5241,
+      "distribution_excess_kurtosis": -1.4759,
+      "autocorrelations": {
+        "lag_1": 0.0393,
+        "lag_2": 0.0506,
+        "lag_3": 0.0066,
+        "lag_4": 0.0225,
+        "lag_5": 0.0808
+      },
+      "ljung_box_q_statistic_lag5": 9.6216,
+      "durbin_watson_statistic": 1.9202,
+      "annualized_sharpe_ratio": -2.1978,
+      "deflated_sharpe_ratio": {
+        "estimated_trials_tested": 50,
+        "expected_max_sharpe_null": 1.3889,
+        "sharpe_standard_error": 0.0597,
+        "dsr_z_score": -60.0521,
+        "dsr_confidence_level": 0.0,
+        "verdict": "REJECT_SKILL_HYPOTHESIS (Observed Sharpe is negative and statistically indistinguishable from noise under multiple testing)"
+      },
+      "forensic_independence_evaluation": "Durbin-Watson is 1.9202 and lag-1 autocorrelation is 0.0393. While this confirms absence of linear lag-1 autoregressive serial correlation in trade returns, it does NOT demonstrate nonlinear independence. Trade outcomes remain tightly clustered during regime transitions and market hours, as evidenced by consecutive-loss lockouts triggering on 82% of days."
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "generated_at_utc": "2026-12-06T10:34:15.894989+00:00",
+  "protocol": "FROZEN_SPEC_SINGLE_SHOT_2026_OOS",
+  "warmup_years": [
+    2024,
+    2025
+  ],
+  "eval_year": 2026,
+  "date_range_utc": [
+    "2026-01-01T23:00:00+00:00",
+    "2026-12-01T23:59:00+00:00"
+  ],
+  "variants": [
+    {
+      "spec": {
+        "variant_id": "C0_E4_PLUS_D1_EMA200_BASE",
+        "description": "Frozen E4_PLUS_D1_EMA200 baseline (H4 EMA20/50 + D1 EMA200 + H1 Donchian20, 2.0x SL, 1R BE + 2.0x trail).",
+        "mode": "E4_BASE",
+        "session_start_utc": 7,
+        "session_end_utc": 19,
+        "h1_adx_min": 20.0,
+        "sl_atr_mult": 2.0,
+        "trail_atr_mult": 2.0,
+        "mr_ext_atr": 1.8,
+        "mr_sl_mult": 1.5,
+        "mr_tp_mult": 1.5,
+        "initial_equity": 10000.0
+      },
+      "oos_year": 2026,
+      "date_range_utc": [
+        "2026-01-01T23:00:00+00:00",
+        "2026-12-01T23:59:00+00:00"
+      ],
+      "trades_closed": 27,
+      "open_position_at_end": false,
+      "open_unrealized_pnl_1x": 0.0,
+      "net_pnl_1x": 582.59,
+      "npf_1x": 2.8576,
+      "win_rate_pct_1x": 66.67,
+      "expectancy_1x": 21.58,
+      "max_dd_pct_1x": 1.33,
+      "per_trade_sharpe_1x": 0.4076,
+      "raw_one_sided_p_value_1x": 0.017088,
+      "net_pnl_1_5x": 580.68,
+      "net_pnl_2_0x": 578.39
+    },
+    {
+      "spec": {
+        "variant_id": "C2_E4_TRAIL_25X",
+        "description": "E4_PLUS_D1_EMA200 with wider 2.5x ATR trail after 1R BE to ride multi-day XAUUSD trends.",
+        "mode": "E4_TRAIL_25",
+        "session_start_utc": 7,
+        "session_end_utc": 19,
+        "h1_adx_min": 20.0,
+        "sl_atr_mult": 2.0,
+        "trail_atr_mult": 2.5,
+        "mr_ext_atr": 1.8,
+        "mr_sl_mult": 1.5,
+        "mr_tp_mult": 1.5,
+        "initial_equity": 10000.0
+      },
+      "oos_year": 2026,
+      "date_range_utc": [
+        "2026-01-01T23:00:00+00:00",
+        "2026-12-01T23:59:00+00:00"
+      ],
+      "trades_closed": 26,
+      "open_position_at_end": false,
+      "open_unrealized_pnl_1x": 0.0,
+      "net_pnl_1x": 538.07,
+      "npf_1x": 2.9875,
+      "win_rate_pct_1x": 65.38,
+      "expectancy_1x": 20.7,
+      "max_dd_pct_1x": 1.37,
+      "per_trade_sharpe_1x": 0.3919,
+      "raw_one_sided_p_value_1x": 0.022842,
+      "net_pnl_1_5x": 536.3,
+      "net_pnl_2_0x": 534.07
+    }
+  ]
+}

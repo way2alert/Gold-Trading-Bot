@@ -1,0 +1,606 @@
+{
+  "generated_at_utc": "2026-12-06T06:36:41.352479+00:00",
+  "years_evaluated": [
+    2024,
+    2025
+  ],
+  "sealed_2026_untouched": true,
+  "variants": [
+    {
+      "spec": {
+        "variant_id": "E1_H4_H1_PULLBACK_2ATR_TRAIL",
+        "description": "H4 EMA20>EMA50 + H1 pullback to EMA20 + bullish/bearish H1 close (07-20 UTC), 2.0x H1 ATR SL + trail.",
+        "require_d1_align": false,
+        "require_h4_align": true,
+        "h1_adx_min": 20.0,
+        "sl_atr_mult": 2.0,
+        "tp_atr_mult": 4.0,
+        "trail_atr_mult": 2.0,
+        "exit_mode": "ATR_TRAIL_1R",
+        "session_start_utc": 7,
+        "session_end_utc": 20,
+        "allow_short": true,
+        "pullback_mode": "H1_EMA20",
+        "initial_equity": 10000.0
+      },
+      "by_year": {
+        "2024": {
+          "variant_id": "E1_H4_H1_PULLBACK_2ATR_TRAIL",
+          "trades": 86,
+          "net_pnl": -230.78,
+          "gross_pnl": -44.73,
+          "total_friction": 186.05,
+          "total_swap": -15.47,
+          "npf": 0.8737,
+          "expectancy": -2.68,
+          "win_rate_pct": 50.0,
+          "max_dd_pct": 5.61,
+          "buy_trades": 62,
+          "buy_net_pnl": 177.28,
+          "sell_trades": 24,
+          "sell_net_pnl": -408.06,
+          "per_trade_sharpe": -0.0571,
+          "raw_one_sided_p_value": 0.701867
+        },
+        "2025": {
+          "variant_id": "E1_H4_H1_PULLBACK_2ATR_TRAIL",
+          "trades": 86,
+          "net_pnl": 300.06,
+          "gross_pnl": 441.38,
+          "total_friction": 141.32,
+          "total_swap": -8.32,
+          "npf": 1.1758,
+          "expectancy": 3.49,
+          "win_rate_pct": 50.0,
+          "max_dd_pct": 2.55,
+          "buy_trades": 68,
+          "buy_net_pnl": 345.13,
+          "sell_trades": 18,
+          "sell_net_pnl": -45.07,
+          "per_trade_sharpe": 0.0676,
+          "raw_one_sided_p_value": 0.265218
+        }
+      },
+      "friction_stress": {
+        "1.5x": {
+          "2024": {
+            "net_pnl": -255.42,
+            "npf": 0.8611,
+            "trades": 86
+          },
+          "2025": {
+            "net_pnl": 287.3,
+            "npf": 1.1677,
+            "trades": 86
+          }
+        },
+        "2.0x": {
+          "2024": {
+            "net_pnl": -277.27,
+            "npf": 0.8492,
+            "trades": 86
+          },
+          "2025": {
+            "net_pnl": 200.63,
+            "npf": 1.1167,
+            "trades": 86
+          }
+        }
+      },
+      "bootstrap_95ci": {
+        "is_valid": true,
+        "sample_size": 172,
+        "sample_size_warning": null,
+        "average_block_length": 7.0,
+        "num_resamples": 2000,
+        "seed": 42,
+        "pnl_is_dollars": true,
+        "annualization_factor": null,
+        "net_pnl_ci": {
+          "mean": 60.93,
+          "median": 65.23,
+          "std": 512.82,
+          "ci_90_lower": -780.63,
+          "ci_90_upper": 891.77,
+          "ci_95_lower": -931.89,
+          "ci_95_upper": 1051.15
+        },
+        "max_drawdown_pct_ci": {
+          "mean": 5.91,
+          "median": 5.36,
+          "std": 2.48,
+          "ci_90_lower": 2.92,
+          "ci_90_upper": 10.68,
+          "ci_95_lower": 2.64,
+          "ci_95_upper": 12.26
+        },
+        "max_drawdown_usd_ci": {
+          "mean": 608.0,
+          "median": 554.11,
+          "std": 249.56,
+          "ci_90_lower": 304.9,
+          "ci_90_upper": 1089.1,
+          "ci_95_lower": 273.99,
+          "ci_95_upper": 1235.8
+        },
+        "sharpe_ci": {
+          "mean": 0.0051,
+          "median": 0.0078,
+          "std": 0.0612,
+          "ci_90_lower": -0.0978,
+          "ci_90_upper": 0.1001,
+          "ci_95_lower": -0.1216,
+          "ci_95_upper": 0.1159
+        }
+      },
+      "combined": {
+        "variant_id": "E1_H4_H1_PULLBACK_2ATR_TRAIL",
+        "trades": 172,
+        "net_pnl": 69.28,
+        "npf": 1.0196,
+        "expectancy": 0.4,
+        "win_rate_pct": 50.0,
+        "per_trade_sharpe": 0.0082,
+        "raw_one_sided_p_value": 0.457319
+      },
+      "multiple_testing": {
+        "variant_id": "E1_H4_H1_PULLBACK_2ATR_TRAIL",
+        "trades": 172,
+        "per_trade_sharpe": 0.0082,
+        "raw_p_value": 0.457319,
+        "bh_fdr_q_value": 0.457319,
+        "bh_significant_5pct": false,
+        "k_trials": 4,
+        "deflated_sharpe_ratio": 0.12069,
+        "dsr_significant_5pct": false
+      }
+    },
+    {
+      "spec": {
+        "variant_id": "E2_D1_H4_H1_PULLBACK_FIXED",
+        "description": "D1 EMA20 + H4 EMA50 + H1 EMA20 pullback (07-20 UTC), 2.0x SL / 3.5x TP fixed.",
+        "require_d1_align": true,
+        "require_h4_align": true,
+        "h1_adx_min": 18.0,
+        "sl_atr_mult": 2.0,
+        "tp_atr_mult": 3.5,
+        "trail_atr_mult": 2.0,
+        "exit_mode": "FIXED",
+        "session_start_utc": 7,
+        "session_end_utc": 20,
+        "allow_short": true,
+        "pullback_mode": "H1_EMA20",
+        "initial_equity": 10000.0
+      },
+      "by_year": {
+        "2024": {
+          "variant_id": "E2_D1_H4_H1_PULLBACK_FIXED",
+          "trades": 56,
+          "net_pnl": 405.59,
+          "gross_pnl": 521.09,
+          "total_friction": 115.5,
+          "total_swap": -15.68,
+          "npf": 1.2938,
+          "expectancy": 7.24,
+          "win_rate_pct": 44.64,
+          "max_dd_pct": 3.12,
+          "buy_trades": 55,
+          "buy_net_pnl": 448.79,
+          "sell_trades": 1,
+          "sell_net_pnl": -43.2,
+          "per_trade_sharpe": 0.1239,
+          "raw_one_sided_p_value": 0.176907
+        },
+        "2025": {
+          "variant_id": "E2_D1_H4_H1_PULLBACK_FIXED",
+          "trades": 50,
+          "net_pnl": 167.68,
+          "gross_pnl": 245.95,
+          "total_friction": 78.27,
+          "total_swap": -10.24,
+          "npf": 1.1534,
+          "expectancy": 3.35,
+          "win_rate_pct": 42.0,
+          "max_dd_pct": 3.23,
+          "buy_trades": 50,
+          "buy_net_pnl": 167.68,
+          "sell_trades": 0,
+          "sell_net_pnl": 0,
+          "per_trade_sharpe": 0.0675,
+          "raw_one_sided_p_value": 0.316641
+        }
+      },
+      "friction_stress": {
+        "1.5x": {
+          "2024": {
+            "net_pnl": 393.45,
+            "npf": 1.2833,
+            "trades": 56
+          },
+          "2025": {
+            "net_pnl": 174.8,
+            "npf": 1.1612,
+            "trades": 50
+          }
+        },
+        "2.0x": {
+          "2024": {
+            "net_pnl": 353.21,
+            "npf": 1.2528,
+            "trades": 56
+          },
+          "2025": {
+            "net_pnl": 142.92,
+            "npf": 1.1313,
+            "trades": 50
+          }
+        }
+      },
+      "bootstrap_95ci": {
+        "is_valid": true,
+        "sample_size": 106,
+        "sample_size_warning": null,
+        "average_block_length": 7.0,
+        "num_resamples": 2000,
+        "seed": 42,
+        "pnl_is_dollars": true,
+        "annualization_factor": null,
+        "net_pnl_ci": {
+          "mean": 589.34,
+          "median": 592.43,
+          "std": 411.41,
+          "ci_90_lower": -93.82,
+          "ci_90_upper": 1257.53,
+          "ci_95_lower": -197.87,
+          "ci_95_upper": 1381.22
+        },
+        "max_drawdown_pct_ci": {
+          "mean": 3.4,
+          "median": 3.13,
+          "std": 1.18,
+          "ci_90_lower": 2.04,
+          "ci_90_upper": 5.75,
+          "ci_95_lower": 1.91,
+          "ci_95_upper": 6.39
+        },
+        "max_drawdown_usd_ci": {
+          "mean": 354.35,
+          "median": 327.0,
+          "std": 120.06,
+          "ci_90_lower": 214.31,
+          "ci_90_upper": 596.87,
+          "ci_95_lower": 201.75,
+          "ci_95_upper": 652.45
+        },
+        "sharpe_ci": {
+          "mean": 0.1019,
+          "median": 0.1031,
+          "std": 0.071,
+          "ci_90_lower": -0.0164,
+          "ci_90_upper": 0.2158,
+          "ci_95_lower": -0.0357,
+          "ci_95_upper": 0.2396
+        }
+      },
+      "combined": {
+        "variant_id": "E2_D1_H4_H1_PULLBACK_FIXED",
+        "trades": 106,
+        "net_pnl": 573.27,
+        "npf": 1.2318,
+        "expectancy": 5.41,
+        "win_rate_pct": 43.4,
+        "per_trade_sharpe": 0.0996,
+        "raw_one_sided_p_value": 0.152494
+      },
+      "multiple_testing": {
+        "variant_id": "E2_D1_H4_H1_PULLBACK_FIXED",
+        "trades": 106,
+        "per_trade_sharpe": 0.0996,
+        "raw_p_value": 0.152494,
+        "bh_fdr_q_value": 0.203325,
+        "bh_significant_5pct": false,
+        "k_trials": 4,
+        "deflated_sharpe_ratio": 0.50911,
+        "dsr_significant_5pct": false
+      }
+    },
+    {
+      "spec": {
+        "variant_id": "E3_D1_H4_H1_PULLBACK_TRAIL",
+        "description": "D1 EMA20 + H4 EMA50 + H1 EMA20 pullback (07-20 UTC), 2.2x H1 ATR SL + BE@1R + 2.0x ATR trail.",
+        "require_d1_align": true,
+        "require_h4_align": true,
+        "h1_adx_min": 18.0,
+        "sl_atr_mult": 2.2,
+        "tp_atr_mult": 5.0,
+        "trail_atr_mult": 2.0,
+        "exit_mode": "ATR_TRAIL_1R",
+        "session_start_utc": 7,
+        "session_end_utc": 20,
+        "allow_short": true,
+        "pullback_mode": "H1_EMA20",
+        "initial_equity": 10000.0
+      },
+      "by_year": {
+        "2024": {
+          "variant_id": "E3_D1_H4_H1_PULLBACK_TRAIL",
+          "trades": 58,
+          "net_pnl": 305.45,
+          "gross_pnl": 429.24,
+          "total_friction": 123.79,
+          "total_swap": -18.95,
+          "npf": 1.2679,
+          "expectancy": 5.27,
+          "win_rate_pct": 55.17,
+          "max_dd_pct": 1.85,
+          "buy_trades": 57,
+          "buy_net_pnl": 352.7,
+          "sell_trades": 1,
+          "sell_net_pnl": -47.25,
+          "per_trade_sharpe": 0.1031,
+          "raw_one_sided_p_value": 0.216208
+        },
+        "2025": {
+          "variant_id": "E3_D1_H4_H1_PULLBACK_TRAIL",
+          "trades": 60,
+          "net_pnl": 383.07,
+          "gross_pnl": 471.34,
+          "total_friction": 88.27,
+          "total_swap": -11.73,
+          "npf": 1.3491,
+          "expectancy": 6.38,
+          "win_rate_pct": 53.33,
+          "max_dd_pct": 2.21,
+          "buy_trades": 60,
+          "buy_net_pnl": 383.07,
+          "sell_trades": 0,
+          "sell_net_pnl": 0,
+          "per_trade_sharpe": 0.1251,
+          "raw_one_sided_p_value": 0.166198
+        }
+      },
+      "friction_stress": {
+        "1.5x": {
+          "2024": {
+            "net_pnl": 312.34,
+            "npf": 1.2781,
+            "trades": 58
+          },
+          "2025": {
+            "net_pnl": 393.02,
+            "npf": 1.3626,
+            "trades": 60
+          }
+        },
+        "2.0x": {
+          "2024": {
+            "net_pnl": 311.49,
+            "npf": 1.2789,
+            "trades": 58
+          },
+          "2025": {
+            "net_pnl": 385.52,
+            "npf": 1.3545,
+            "trades": 60
+          }
+        }
+      },
+      "bootstrap_95ci": {
+        "is_valid": true,
+        "sample_size": 118,
+        "sample_size_warning": null,
+        "average_block_length": 7.0,
+        "num_resamples": 2000,
+        "seed": 42,
+        "pnl_is_dollars": true,
+        "annualization_factor": null,
+        "net_pnl_ci": {
+          "mean": 695.99,
+          "median": 698.91,
+          "std": 379.68,
+          "ci_90_lower": 94.04,
+          "ci_90_upper": 1338.99,
+          "ci_95_lower": -0.49,
+          "ci_95_upper": 1454.24
+        },
+        "max_drawdown_pct_ci": {
+          "mean": 2.65,
+          "median": 2.48,
+          "std": 0.85,
+          "ci_90_lower": 1.64,
+          "ci_90_upper": 4.29,
+          "ci_95_lower": 1.53,
+          "ci_95_upper": 4.82
+        },
+        "max_drawdown_usd_ci": {
+          "mean": 276.31,
+          "median": 259.61,
+          "std": 86.69,
+          "ci_90_lower": 171.82,
+          "ci_90_upper": 440.16,
+          "ci_95_lower": 166.59,
+          "ci_95_upper": 495.84
+        },
+        "sharpe_ci": {
+          "mean": 0.115,
+          "median": 0.1159,
+          "std": 0.0609,
+          "ci_90_lower": 0.0165,
+          "ci_90_upper": 0.2158,
+          "ci_95_lower": -0.0001,
+          "ci_95_upper": 0.234
+        }
+      },
+      "combined": {
+        "variant_id": "E3_D1_H4_H1_PULLBACK_TRAIL",
+        "trades": 118,
+        "net_pnl": 688.52,
+        "npf": 1.3077,
+        "expectancy": 5.83,
+        "win_rate_pct": 54.24,
+        "per_trade_sharpe": 0.1148,
+        "raw_one_sided_p_value": 0.106242
+      },
+      "multiple_testing": {
+        "variant_id": "E3_D1_H4_H1_PULLBACK_TRAIL",
+        "trades": 118,
+        "per_trade_sharpe": 0.1148,
+        "raw_p_value": 0.106242,
+        "bh_fdr_q_value": 0.203325,
+        "bh_significant_5pct": false,
+        "k_trials": 4,
+        "deflated_sharpe_ratio": 0.57704,
+        "dsr_significant_5pct": false
+      }
+    },
+    {
+      "spec": {
+        "variant_id": "E4_H4_DONCHIAN_RECLAIM_TRAIL",
+        "description": "H4 trend + H1 20-bar breakout-pullback reclaim (07-19 UTC), 2.0x H1 ATR SL + trail.",
+        "require_d1_align": false,
+        "require_h4_align": true,
+        "h1_adx_min": 20.0,
+        "sl_atr_mult": 2.0,
+        "tp_atr_mult": 4.5,
+        "trail_atr_mult": 2.0,
+        "exit_mode": "ATR_TRAIL_1R",
+        "session_start_utc": 7,
+        "session_end_utc": 19,
+        "allow_short": true,
+        "pullback_mode": "H1_DONCHIAN_RECLAIM",
+        "initial_equity": 10000.0
+      },
+      "by_year": {
+        "2024": {
+          "variant_id": "E4_H4_DONCHIAN_RECLAIM_TRAIL",
+          "trades": 65,
+          "net_pnl": 677.73,
+          "gross_pnl": 836.6,
+          "total_friction": 158.87,
+          "total_swap": -12.19,
+          "npf": 1.5084,
+          "expectancy": 10.43,
+          "win_rate_pct": 55.38,
+          "max_dd_pct": 2.96,
+          "buy_trades": 52,
+          "buy_net_pnl": 518.71,
+          "sell_trades": 13,
+          "sell_net_pnl": 159.02,
+          "per_trade_sharpe": 0.1745,
+          "raw_one_sided_p_value": 0.079704
+        },
+        "2025": {
+          "variant_id": "E4_H4_DONCHIAN_RECLAIM_TRAIL",
+          "trades": 54,
+          "net_pnl": 892.9,
+          "gross_pnl": 986.89,
+          "total_friction": 93.99,
+          "total_swap": -10.19,
+          "npf": 2.1657,
+          "expectancy": 16.54,
+          "win_rate_pct": 64.81,
+          "max_dd_pct": 1.54,
+          "buy_trades": 46,
+          "buy_net_pnl": 927.81,
+          "sell_trades": 8,
+          "sell_net_pnl": -34.91,
+          "per_trade_sharpe": 0.3142,
+          "raw_one_sided_p_value": 0.01047
+        }
+      },
+      "friction_stress": {
+        "1.5x": {
+          "2024": {
+            "net_pnl": 613.76,
+            "npf": 1.4622,
+            "trades": 65
+          },
+          "2025": {
+            "net_pnl": 912.42,
+            "npf": 2.2309,
+            "trades": 54
+          }
+        },
+        "2.0x": {
+          "2024": {
+            "net_pnl": 575.11,
+            "npf": 1.4331,
+            "trades": 65
+          },
+          "2025": {
+            "net_pnl": 875.83,
+            "npf": 2.1768,
+            "trades": 54
+          }
+        }
+      },
+      "bootstrap_95ci": {
+        "is_valid": true,
+        "sample_size": 119,
+        "sample_size_warning": null,
+        "average_block_length": 7.0,
+        "num_resamples": 2000,
+        "seed": 42,
+        "pnl_is_dollars": true,
+        "annualization_factor": null,
+        "net_pnl_ci": {
+          "mean": 1553.51,
+          "median": 1562.25,
+          "std": 503.22,
+          "ci_90_lower": 702.68,
+          "ci_90_upper": 2369.38,
+          "ci_95_lower": 587.72,
+          "ci_95_upper": 2521.15
+        },
+        "max_drawdown_pct_ci": {
+          "mean": 2.36,
+          "median": 2.27,
+          "std": 0.72,
+          "ci_90_lower": 1.49,
+          "ci_90_upper": 3.73,
+          "ci_95_lower": 1.37,
+          "ci_95_upper": 4.11
+        },
+        "max_drawdown_usd_ci": {
+          "mean": 255.05,
+          "median": 248.99,
+          "std": 74.39,
+          "ci_90_lower": 171.76,
+          "ci_90_upper": 398.18,
+          "ci_95_lower": 149.83,
+          "ci_95_upper": 436.38
+        },
+        "sharpe_ci": {
+          "mean": 0.2307,
+          "median": 0.2345,
+          "std": 0.0697,
+          "ci_90_lower": 0.1114,
+          "ci_90_upper": 0.3411,
+          "ci_95_lower": 0.0911,
+          "ci_95_upper": 0.3651
+        }
+      },
+      "combined": {
+        "variant_id": "E4_H4_DONCHIAN_RECLAIM_TRAIL",
+        "trades": 119,
+        "net_pnl": 1570.63,
+        "npf": 1.7482,
+        "expectancy": 13.2,
+        "win_rate_pct": 59.66,
+        "per_trade_sharpe": 0.2337,
+        "raw_one_sided_p_value": 0.005392
+      },
+      "multiple_testing": {
+        "variant_id": "E4_H4_DONCHIAN_RECLAIM_TRAIL",
+        "trades": 119,
+        "per_trade_sharpe": 0.2337,
+        "raw_p_value": 0.005392,
+        "bh_fdr_q_value": 0.021568,
+        "bh_significant_5pct": true,
+        "k_trials": 4,
+        "deflated_sharpe_ratio": 0.94268,
+        "dsr_significant_5pct": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "system_events": {
+    "auth_success": {
+      "f": "ack",
+      "op": "auth",
+      "tier": "free",
+      "max_conn": 1,
+      "max_subs": 5,
+      "active_conn": 1
+    },
+    "auth_failure": {
+      "f": "error",
+      "op": "auth",
+      "message": "Invalid API key"
+    },
+    "sub_success": {
+      "f": "ack",
+      "op": "subscribe",
+      "product": "com",
+      "symbols": ["XAUUSD"]
+    },
+    "sub_failure": {
+      "f": "error",
+      "op": "subscribe",
+      "message": "Symbol not permitted"
+    }
+  },
+  "quote_events": {
+    "valid_tick": {
+      "f": "tick",
+      "s": "XAUUSD",
+      "b": 2685.50,
+      "a": 2685.95,
+      "B": 15.0,
+      "A": 22.5,
+      "t": 1732780800000
+    },
+    "missing_bid": {
+      "f": "tick",
+      "s": "XAUUSD",
+      "a": 2685.95,
+      "t": 1732780800000
+    },
+    "missing_ask": {
+      "f": "tick",
+      "s": "XAUUSD",
+      "b": 2685.50,
+      "t": 1732780800000
+    },
+    "negative_price": {
+      "f": "tick",
+      "s": "XAUUSD",
+      "b": -2685.50,
+      "a": 2685.95,
+      "t": 1732780800000
+    },
+    "inverted_spread": {
+      "f": "tick",
+      "s": "XAUUSD",
+      "b": 2686.00,
+      "a": 2685.50,
+      "t": 1732780800000
+    },
+    "zero_spread": {
+      "f": "tick",
+      "s": "XAUUSD",
+      "b": 2685.50,
+      "a": 2685.50,
+      "t": 1732780800000
+    },
+    "wrong_symbol": {
+      "f": "tick",
+      "s": "EURUSD",
+      "b": 1.0550,
+      "a": 1.0552,
+      "t": 1732780800000
+    },
+    "invalid_timestamp": {
+      "f": "tick",
+      "s": "XAUUSD",
+      "b": 2685.50,
+      "a": 2685.95,
+      "t": -999
+    },
+    "stale_tick": {
+      "f": "tick",
+      "s": "XAUUSD",
+      "b": 2685.50,
+      "a": 2685.95,
+      "t": 1732780790000
+    }
+  }
+}

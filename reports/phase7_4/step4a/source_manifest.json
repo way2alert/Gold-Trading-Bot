@@ -1,0 +1,38 @@
+{
+  "2024_friction_adjusted_summary.json": {
+    "size_bytes": 84486,
+    "sha256": "e7e990554e1dea854a167bc4526a242b2511c899cfa405964fc00960a61c8435"
+  },
+  "2024_friction_adjusted_trades.csv": {
+    "size_bytes": 86813,
+    "sha256": "de19a9deabe4fd82a3b0700e20a4213b10bde796910ee3231a8922191f1321d5"
+  },
+  "2024_friction_adjusted_equity_curve.csv": {
+    "size_bytes": 15931040,
+    "sha256": "0a49680158c2f7859aac44eaad762b8544025d582cd3b6bf6d531942229c0e9f"
+  },
+  "2024_friction_adjusted_rejections.csv": {
+    "size_bytes": 3284707,
+    "sha256": "4d24eb101612e587368d5dc48b49a5011f985f58c717b9015b377156aaa670ca"
+  },
+  "2025_friction_adjusted_summary.json": {
+    "size_bytes": 84768,
+    "sha256": "9fb1515b248e344dcc5b0fbca7c627dbb0758887293ea7c255ed6948f2162fcd"
+  },
+  "2025_friction_adjusted_trades.csv": {
+    "size_bytes": 87395,
+    "sha256": "8c2913b6ed65753ff8c60e066314888e3e75ddedcc932d93526e821f27034b65"
+  },
+  "2025_friction_adjusted_equity_curve.csv": {
+    "size_bytes": 15861894,
+    "sha256": "7632ae01fb12271edf7eb5a5662271d95e3f0c8fc8640c059d12e317263170bd"
+  },
+  "2025_friction_adjusted_rejections.csv": {
+    "size_bytes": 3364059,
+    "sha256": "526d50b49c79c9d8f27ee532810f83ec0c6f21ab106b88ed73ed1faba23842ff"
+  },
+  "combined_2024_2025_summary.json": {
+    "size_bytes": 3471,
+    "sha256": "77fc25d12759583d670039674de7305aae10fd1494805671a7474619217db8f8"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "description": "Massive (formerly Polygon.io) Forex WebSocket API test fixtures for XAU/USD",
+  "source_specification": {
+    "provider": "Massive (Polygon.io)",
+    "cluster_url": "wss://socket.massive.com/forex",
+    "legacy_alias_url": "wss://socket.polygon.io/forex",
+    "ws_ticker_format": "C.XAU-USD",
+    "rest_ticker_format": "C:XAUUSD",
+    "plan": "Currencies Starter ($49/month)"
+  },
+  "connection_events": {
+    "connected": [
+      {
+        "ev": "status",
+        "status": "connected",
+        "message": "Connected Successfully"
+      }
+    ],
+    "auth_success": [
+      {
+        "ev": "status",
+        "status": "auth_success",
+        "message": "authenticated"
+      }
+    ],
+    "auth_failed": [
+      {
+        "ev": "status",
+        "status": "auth_failed",
+        "message": "authentication failed"
+      }
+    ],
+    "subscribe_success": [
+      {
+        "ev": "status",
+        "status": "success",
+        "message": "subscribed to: C.XAU-USD"
+      }
+    ]
+  },
+  "quote_events": {
+    "valid_single_quote": [
+      {
+        "ev": "C",
+        "p": "XAU-USD",
+        "b": 2685.10,
+        "a": 2685.35,
+        "t": 1732780800123,
+        "x": 1
+      }
+    ],
+    "valid_multi_quotes": [
+      {
+        "ev": "C",
+        "p": "XAU-USD",
+        "b": 2685.12,
+        "a": 2685.38,
+        "t": 1732780800250,
+        "x": 1
+      },
+      {
+        "ev": "C",
+        "p": "XAU-USD",
+        "b": 2685.15,
+        "a": 2685.40,
+        "t": 1732780800450,
+        "x": 1
+      }
+    ],
+    "missing_bid": [
+      {
+        "ev": "C",
+        "p": "XAU-USD",
+        "a": 2685.35,
+        "t": 1732780800123,
+        "x": 1
+      }
+    ],
+    "missing_ask": [
+      {
+        "ev": "C",
+        "p": "XAU-USD",
+        "b": 2685.10,
+        "t": 1732780800123,
+        "x": 1
+      }
+    ],
+    "inverted_spread": [
+      {
+        "ev": "C",
+        "p": "XAU-USD",
+        "b": 2685.50,
+        "a": 2685.10,
+        "t": 1732780800123,
+        "x": 1
+      }
+    ],
+    "zero_or_negative_price": [
+      {
+        "ev": "C",
+        "p": "XAU-USD",
+        "b": 0.0,
+        "a": 2685.35,
+        "t": 1732780800123,
+        "x": 1
+      }
+    ],
+    "missing_timestamp": [
+      {
+        "ev": "C",
+        "p": "XAU-USD",
+        "b": 2685.10,
+        "a": 2685.35,
+        "x": 1
+      }
+    ]
+  }
+}

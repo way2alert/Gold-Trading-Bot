@@ -1,0 +1,4 @@
+case_label,exit_spread_pts,exit_spread_usd,contractual_sl,ask_at_trigger,bid_at_trigger,sim_exit_fill,sim_loss_per_oz,sim_cash_loss_std_lot,alt_ask_at_bid_sl,alt_exec_exit_fill,alt_loss_per_oz,alt_cash_loss_std_lot,diff_exit_fill,diff_cash_loss_std_lot
+Normal exit spread: 25 points,25.0,0.25,2701.0,2701.0,2700.75,2701.05,1.1,115.0,2701.25,2701.3,1.35,140.0,0.25,25.0
+Expanded exit spread: 80 points,80.0,0.8,2701.0,2701.0,2700.2,2701.05,1.1,115.0,2701.8,2701.85,1.9,195.0,0.8,80.0
+Extreme exit spread: 150 points,150.0,1.5,2701.0,2701.0,2699.5,2701.05,1.1,115.0,2702.5,2702.55,2.6,265.0,1.5,150.0

@@ -1,0 +1,39 @@
+{
+  "project": "XAUUSD AI TRADER v2.1",
+  "subphase": "7.4 Step 4G",
+  "title": "Step 4F Forensic Audit & Intraday Strategy Backtest Readiness Metadata",
+  "audit_timestamp_utc": "2026-11-26T19:31:00Z",
+  "auditor": "Antigravity AI Forensic Research & Quality Assurance",
+  "environment": {
+    "os": "Windows",
+    "python_version": "3.13.7",
+    "mode": "STRICT_HISTORICAL_RESEARCH_AND_FORENSIC_AUDIT_ONLY"
+  },
+  "verified_datasets": {
+    "2024_bid_sha256": "71db6fe7a3d8fb0a9934b584b715906b1d15e463d54df7d9d22fd93cf2eaa899",
+    "2024_ask_sha256": "3898650b5491f2741fd2c6a80eb961ffb98158abf2009caf00a3436cc0675734",
+    "2025_bid_sha256": "42feab7b6a609c4e5d2896b0d781e6e07777efa1dee1f625ef508055680b667d",
+    "2025_ask_sha256": "026ea3ac21b13250cc586bb0ab1ef0f43c05ca02491acb245261b4f40ea4a6bc",
+    "verification_status": "EXACT_BIT_FOR_BIT_MATCH"
+  },
+  "key_audit_findings": {
+    "methodology_defect_1": "Step 4F target attainment used theoretical forward window MFE rather than chronological first-touch SL/TP paths.",
+    "target_reach_overestimation_gap": "+16.5% to +33.8% artificial win rate inflation in Step 4F",
+    "chronological_win_rate_24h": "42.2% to 46.3% (vs 73.6% to 80.1% reported in Step 4F)",
+    "methodology_defect_2": "Lookahead in unshifted pandas resample ffill for H1 and H4 indicators (mean error $0.73 on H1, $1.48 on H4).",
+    "methodology_defect_3": "D1 EMA200 in 2024 standalone was unwarmed for 63.6% of trading days (Day 200 reached on 2024-08-21).",
+    "methodology_defect_4": "Quad HTF Alignment suffered 89.6% to 90.2% consecutive bar sample overlap (autocorrelation).",
+    "small_account_feasibility_verdict": "CONFIRMED_INFEASIBLE (100% rejected for standard stops on $50, $75, $100 accounts)",
+    "best_performing_intraday_setup": "London_Open_Breakout (Chronological PF 1.06 in 2024, 1.22 in 2025)"
+  },
+  "deliverables": [
+    "data/historical/research_2024_2025/step4g_audit/step4g_forensic_audit_report.md",
+    "data/historical/research_2024_2025/step4g_audit/mfe_mae_reconciliation.csv",
+    "data/historical/research_2024_2025/step4g_audit/chronological_target_attainment.csv",
+    "data/historical/research_2024_2025/step4g_audit/higher_timeframe_lookahead_audit.csv",
+    "data/historical/research_2024_2025/step4g_audit/small_account_risk_reconciliation.csv",
+    "data/historical/research_2024_2025/step4g_audit/transaction_cost_reconciliation.csv",
+    "data/historical/research_2024_2025/step4g_audit/research_metadata.json"
+  ],
+  "recommendation": "PROCEED_ONLY_AFTER_SPECIFIED_CORRECTIONS (Option B)"
+}

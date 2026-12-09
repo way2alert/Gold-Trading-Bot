@@ -1,0 +1,28 @@
+{
+  "original_filename": "xauusd_m1_sample_1200.csv",
+  "source_provider": "PHASE5_TEST_FIXTURE",
+  "acquisition_date": "2026-11-24",
+  "instrument": "XAUUSD",
+  "timeframe": "M1",
+  "original_timezone": "UTC",
+  "normalized_timezone": "UTC",
+  "first_timestamp_utc": "2025-01-02T08:00:00Z",
+  "last_timestamp_utc": "2025-01-03T03:59:00Z",
+  "total_rows": 1200,
+  "valid_rows": 1200,
+  "invalid_rows": 0,
+  "duplicate_count": 0,
+  "out_of_order_count": 0,
+  "missing_candle_count": 0,
+  "weekend_gap_count": 0,
+  "unexpected_gap_count": 0,
+  "sha256_hash": "777532bd41b0671939b56e62c5d4eb919d0b3765606e41ebfc0aa1a8fe9ba68e",
+  "validation_status": "NOT_READY_FOR_BACKTESTING",
+  "is_warmup_sufficient": false,
+  "available_h1_bars": 20,
+  "quality_warnings": [
+    "DATASET PROVENANCE WARNING: Repetitive mathematical price increments detected. This dataset appears to be a SYNTHETIC TEST FIXTURE, NOT authentic broker market data.",
+    "INSUFFICIENT WARM-UP DATA: Dataset contains 20 completed H1 bars (1200 M1 bars), but strategy requires minimum 200 completed H1 bars for H1 EMA 200."
+  ],
+  "notes": "Validated via Sub-Phase 7.1 HistoricalDataValidator. Identified 0 total gaps (0 weekend closures)."
+}

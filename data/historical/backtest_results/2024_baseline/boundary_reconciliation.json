@@ -1,0 +1,10 @@
+{
+  "spliced_trades_count": 422,
+  "continuous_trades_count": 423,
+  "trade_count_difference": 1,
+  "spliced_net_pnl": -4612.89,
+  "continuous_net_pnl": -4052.46,
+  "net_pnl_difference": 560.43,
+  "is_boundary_trade_liquidated": false,
+  "boundary_explanation": "Zero boundary position discrepancy observed."
+}

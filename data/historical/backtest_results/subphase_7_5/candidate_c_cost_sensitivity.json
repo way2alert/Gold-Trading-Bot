@@ -1,0 +1,41 @@
+[
+  {
+    "candidate_id": "CANDIDATE_C_H1_M15",
+    "scenario": "Base (100% modeled friction)",
+    "multiplier": 1.0,
+    "trades": 158,
+    "gross_pnl": 2258.2,
+    "total_friction": 355.1,
+    "net_pnl": 1903.1,
+    "npf": 1.4668,
+    "win_rate": 44.94,
+    "expectancy": 12.04,
+    "max_drawdown_pct": 4.78
+  },
+  {
+    "candidate_id": "CANDIDATE_C_H1_M15",
+    "scenario": "Stress +50% friction (150% costs)",
+    "multiplier": 1.5,
+    "trades": 158,
+    "gross_pnl": 2258.2,
+    "total_friction": 525.21,
+    "net_pnl": 1733.0,
+    "npf": 1.4146,
+    "win_rate": 44.94,
+    "expectancy": 10.97,
+    "max_drawdown_pct": 5.07
+  },
+  {
+    "candidate_id": "CANDIDATE_C_H1_M15",
+    "scenario": "Stress +100% friction (200% costs)",
+    "multiplier": 2.0,
+    "trades": 158,
+    "gross_pnl": 2258.2,
+    "total_friction": 695.31,
+    "net_pnl": 1562.89,
+    "npf": 1.365,
+    "win_rate": 44.94,
+    "expectancy": 9.89,
+    "max_drawdown_pct": 5.37
+  }
+]

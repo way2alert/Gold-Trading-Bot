@@ -1,0 +1,22 @@
+# Phase 1 Core Quantitative Dependencies
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+numpy>=1.26.0
+pandas>=2.2.0
+httpx>=0.27.0
+websockets>=12.0
+pytest>=8.2.0
+pytest-asyncio>=0.23.0
+
+# Phase 3 AI Integration
+google-genai>=3.6.0
+
+# Phase 4 Persistence & Async Database
+aiosqlite>=0.20.0
+
+# Phase 6 Telemetry & Dashboard API
+fastapi>=0.110.0
+uvicorn>=0.29.0
+
+# Stage 2B MT5 Read-Only Live Quote Ingestion (Windows IPC)
+MetaTrader5>=5.0.6231; sys_platform == "win32"

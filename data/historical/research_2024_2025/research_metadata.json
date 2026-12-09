@@ -1,0 +1,67 @@
+{
+  "project": "XAUUSD AI TRADER v2.1",
+  "subphase": "7.4 Step 4F",
+  "title": "Two-Year Market Regime & Trading Opportunity Analysis Metadata",
+  "execution_timestamp_utc": "2026-11-26T19:22:00Z",
+  "environment": {
+    "os": "Windows",
+    "python_version": "3.13.7",
+    "mode": "STRICT_HISTORICAL_RESEARCH_ONLY"
+  },
+  "datasets": {
+    "2024_canonical": {
+      "bid_path": "data/historical/dukascopy_archive/normalized_csv/annual/xauusd_m1_bid_20240101_20241231.csv",
+      "bid_sha256": "71db6fe7a3d8fb0a9934b584b715906b1d15e463d54df7d9d22fd93cf2eaa899",
+      "ask_path": "data/historical/dukascopy_archive/normalized_csv/annual/xauusd_m1_ask_20240101_20241231.csv",
+      "ask_sha256": "3898650b5491f2741fd2c6a80eb961ffb98158abf2009caf00a3436cc0675734",
+      "candle_count": 355892,
+      "date_range": "2024-01-01T23:00:00Z to 2024-12-31T21:59:00Z"
+    },
+    "2025_canonical": {
+      "bid_path": "data/historical/dukascopy_2025/normalized_csv/annual/xauusd_m1_bid_20250101_20251231.csv",
+      "bid_sha256": "42feab7b6a609c4e5d2896b0d781e6e07777efa1dee1f625ef508055680b667d",
+      "ask_path": "data/historical/dukascopy_2025/normalized_csv/annual/xauusd_m1_ask_20250101_20251231.csv",
+      "ask_sha256": "026ea3ac21b13250cc586bb0ab1ef0f43c05ca02491acb245261b4f40ea4a6bc",
+      "candle_count": 354435,
+      "date_range": "2025-01-01T23:00:00Z to 2025-12-31T21:59:00Z"
+    }
+  },
+  "approved_conventions": {
+    "point_value_usd": 0.01,
+    "points_per_dollar": 100.0,
+    "commission_per_standard_lot_usd": 5.0,
+    "commission_per_0_01_lot_usd": 0.05,
+    "slippage_per_side_points": 5.0,
+    "slippage_roundturn_usd": 0.10,
+    "swap_assumptions_unverified": {
+      "long_swap_usd_per_standard_lot_night": -15.0,
+      "short_swap_usd_per_standard_lot_night": 5.0,
+      "triple_swap_day": "Wednesday"
+    }
+  },
+  "key_findings_summary": {
+    "mean_spread_2024_usd": 0.3844,
+    "mean_spread_2025_usd": 0.6158,
+    "mean_price_2024_usd": 2392.04,
+    "mean_price_2025_usd": 3450.15,
+    "mean_atr_h1_2024_usd": 6.07,
+    "mean_atr_h1_2025_usd": 11.70,
+    "best_cost_to_movement_session": "London_NY_Overlap",
+    "worst_cost_to_movement_session": "Asian",
+    "scalping_5m_mfe_mae_ratio": "0.19 to 0.47 (adverse due to friction)",
+    "intraday_24h_mfe_mae_ratio": "1.08 to 1.22 (favorable)",
+    "small_account_50_usd_feasibility": "100% REJECTED under 0.5% risk rule",
+    "small_account_75_usd_feasibility": "100% REJECTED for realistic stops",
+    "small_account_100_usd_feasibility": "100% REJECTED for realistic stops",
+    "min_capital_required_for_0_01_lot_intraday": 1526.0
+  },
+  "generated_artifacts": [
+    "data/historical/research_2024_2025/two_year_market_regime_report.md",
+    "data/historical/research_2024_2025/session_cost_analysis.csv",
+    "data/historical/research_2024_2025/volatility_regime_analysis.csv",
+    "data/historical/research_2024_2025/scalping_opportunity_research.csv",
+    "data/historical/research_2024_2025/intraday_opportunity_research.csv",
+    "data/historical/research_2024_2025/small_account_feasibility.md",
+    "data/historical/research_2024_2025/research_metadata.json"
+  ]
+}

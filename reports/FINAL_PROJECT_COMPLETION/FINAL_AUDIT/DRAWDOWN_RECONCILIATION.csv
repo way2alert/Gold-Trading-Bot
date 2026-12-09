@@ -1,0 +1,5 @@
+Scenario,Valuation_Methodology,Time_Resolution,Initial_Equity_USD,Peak_Equity_USD,Trough_Equity_USD,Max_Drawdown_USD,Max_Drawdown_Pct,Discrepancy_Root_Cause
+Candidate C Baseline (Comparison Matrix),Intrabar Mark-to-Market (Bar Close Unrealized PnL),M15 / M1 Time-Step Engine,10000.0,11575.51,10956.22,619.29,5.35,Official engine calculates mark-to-market intra-trade drawdowns during trade execution.
+Candidate C Baseline (Cost Stress Table),Closed-Trade Realized Equity Only,Trade-Exit Event Resolution,10000.0,11534.4,10982.78,551.62,4.78,"Script run_candidate_c_stress.py calculated drawdown on post-trade cumulative realized equity, omitting adverse intrabar excursion."
+Candidate C Stress +50% Friction,Closed-Trade Realized Equity Only,Trade-Exit Event Resolution,10000.0,11394.34,10805.71,588.63,5.07,"Evaluated on closed trades under 1.5x transaction friction (spread, slippage, commission scaled; swap constant)."
+Candidate C Stress +100% Friction,Closed-Trade Realized Equity Only,Trade-Exit Event Resolution,10000.0,11254.28,10628.65,625.63,5.37,"Evaluated on closed trades under 2.0x transaction friction (spread, slippage, commission scaled; swap constant)."

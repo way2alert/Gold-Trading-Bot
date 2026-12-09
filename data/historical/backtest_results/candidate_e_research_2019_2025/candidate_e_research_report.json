@@ -1,0 +1,1171 @@
+{
+  "generated_at_utc": "2026-12-06T06:42:53.111293+00:00",
+  "years_evaluated": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "sealed_2026_untouched": true,
+  "variants": [
+    {
+      "spec": {
+        "variant_id": "E1_H4_H1_PULLBACK_2ATR_TRAIL",
+        "description": "H4 EMA20>EMA50 + H1 pullback to EMA20 + bullish/bearish H1 close (07-20 UTC), 2.0x H1 ATR SL + trail.",
+        "require_d1_align": false,
+        "require_h4_align": true,
+        "h1_adx_min": 20.0,
+        "sl_atr_mult": 2.0,
+        "tp_atr_mult": 4.0,
+        "trail_atr_mult": 2.0,
+        "exit_mode": "ATR_TRAIL_1R",
+        "session_start_utc": 7,
+        "session_end_utc": 20,
+        "allow_short": true,
+        "pullback_mode": "H1_EMA20",
+        "initial_equity": 10000.0
+      },
+      "by_year": {
+        "2019": {
+          "variant_id": "E1_H4_H1_PULLBACK_2ATR_TRAIL",
+          "trades": 74,
+          "net_pnl": 176.01,
+          "gross_pnl": 458.15,
+          "total_friction": 282.14,
+          "total_swap": -22.47,
+          "npf": 1.097,
+          "expectancy": 2.38,
+          "win_rate_pct": 50.0,
+          "max_dd_pct": 4.53,
+          "buy_trades": 40,
+          "buy_net_pnl": 485.6,
+          "sell_trades": 34,
+          "sell_net_pnl": -309.59,
+          "per_trade_sharpe": 0.037,
+          "raw_one_sided_p_value": 0.37517
+        },
+        "2020": {
+          "variant_id": "E1_H4_H1_PULLBACK_2ATR_TRAIL",
+          "trades": 96,
+          "net_pnl": -457.58,
+          "gross_pnl": -244.6,
+          "total_friction": 212.98,
+          "total_swap": -11.91,
+          "npf": 0.7882,
+          "expectancy": -4.77,
+          "win_rate_pct": 44.79,
+          "max_dd_pct": 6.37,
+          "buy_trades": 64,
+          "buy_net_pnl": -156.14,
+          "sell_trades": 32,
+          "sell_net_pnl": -301.44,
+          "per_trade_sharpe": -0.1046,
+          "raw_one_sided_p_value": 0.847249
+        },
+        "2021": {
+          "variant_id": "E1_H4_H1_PULLBACK_2ATR_TRAIL",
+          "trades": 85,
+          "net_pnl": -562.08,
+          "gross_pnl": -354.04,
+          "total_friction": 208.04,
+          "total_swap": -14.75,
+          "npf": 0.7099,
+          "expectancy": -6.61,
+          "win_rate_pct": 48.24,
+          "max_dd_pct": 10.32,
+          "buy_trades": 40,
+          "buy_net_pnl": -564.48,
+          "sell_trades": 45,
+          "sell_net_pnl": 2.4,
+          "per_trade_sharpe": -0.1465,
+          "raw_one_sided_p_value": 0.911552
+        },
+        "2022": {
+          "variant_id": "E1_H4_H1_PULLBACK_2ATR_TRAIL",
+          "trades": 99,
+          "net_pnl": 423.56,
+          "gross_pnl": 674.52,
+          "total_friction": 250.96,
+          "total_swap": 1.59,
+          "npf": 1.188,
+          "expectancy": 4.28,
+          "win_rate_pct": 50.51,
+          "max_dd_pct": 3.71,
+          "buy_trades": 54,
+          "buy_net_pnl": 323.41,
+          "sell_trades": 45,
+          "sell_net_pnl": 100.15,
+          "per_trade_sharpe": 0.0717,
+          "raw_one_sided_p_value": 0.237915
+        },
+        "2023": {
+          "variant_id": "E1_H4_H1_PULLBACK_2ATR_TRAIL",
+          "trades": 88,
+          "net_pnl": 254.34,
+          "gross_pnl": 473.26,
+          "total_friction": 218.92,
+          "total_swap": -3.33,
+          "npf": 1.1358,
+          "expectancy": 2.89,
+          "win_rate_pct": 50.0,
+          "max_dd_pct": 5.05,
+          "buy_trades": 47,
+          "buy_net_pnl": 175.95,
+          "sell_trades": 41,
+          "sell_net_pnl": 78.39,
+          "per_trade_sharpe": 0.0506,
+          "raw_one_sided_p_value": 0.317445
+        },
+        "2024": {
+          "variant_id": "E1_H4_H1_PULLBACK_2ATR_TRAIL",
+          "trades": 86,
+          "net_pnl": -230.78,
+          "gross_pnl": -44.73,
+          "total_friction": 186.05,
+          "total_swap": -15.47,
+          "npf": 0.8737,
+          "expectancy": -2.68,
+          "win_rate_pct": 50.0,
+          "max_dd_pct": 5.61,
+          "buy_trades": 62,
+          "buy_net_pnl": 177.28,
+          "sell_trades": 24,
+          "sell_net_pnl": -408.06,
+          "per_trade_sharpe": -0.0571,
+          "raw_one_sided_p_value": 0.701867
+        },
+        "2025": {
+          "variant_id": "E1_H4_H1_PULLBACK_2ATR_TRAIL",
+          "trades": 86,
+          "net_pnl": 300.06,
+          "gross_pnl": 441.38,
+          "total_friction": 141.32,
+          "total_swap": -8.32,
+          "npf": 1.1758,
+          "expectancy": 3.49,
+          "win_rate_pct": 50.0,
+          "max_dd_pct": 2.55,
+          "buy_trades": 68,
+          "buy_net_pnl": 345.13,
+          "sell_trades": 18,
+          "sell_net_pnl": -45.07,
+          "per_trade_sharpe": 0.0676,
+          "raw_one_sided_p_value": 0.265218
+        }
+      },
+      "friction_stress": {
+        "1.5x": {
+          "2019": {
+            "net_pnl": 132.17,
+            "npf": 1.072,
+            "trades": 74
+          },
+          "2020": {
+            "net_pnl": -442.31,
+            "npf": 0.7927,
+            "trades": 96
+          },
+          "2021": {
+            "net_pnl": -567.75,
+            "npf": 0.7059,
+            "trades": 85
+          },
+          "2022": {
+            "net_pnl": 409.29,
+            "npf": 1.1825,
+            "trades": 99
+          },
+          "2023": {
+            "net_pnl": 164.56,
+            "npf": 1.0875,
+            "trades": 88
+          },
+          "2024": {
+            "net_pnl": -255.42,
+            "npf": 0.8611,
+            "trades": 86
+          },
+          "2025": {
+            "net_pnl": 287.3,
+            "npf": 1.1677,
+            "trades": 86
+          }
+        },
+        "2.0x": {
+          "2019": {
+            "net_pnl": 78.62,
+            "npf": 1.0431,
+            "trades": 74
+          },
+          "2020": {
+            "net_pnl": -462.95,
+            "npf": 0.7826,
+            "trades": 96
+          },
+          "2021": {
+            "net_pnl": -580.42,
+            "npf": 0.6973,
+            "trades": 85
+          },
+          "2022": {
+            "net_pnl": 378.11,
+            "npf": 1.1684,
+            "trades": 99
+          },
+          "2023": {
+            "net_pnl": 151.45,
+            "npf": 1.0807,
+            "trades": 88
+          },
+          "2024": {
+            "net_pnl": -277.27,
+            "npf": 0.8492,
+            "trades": 86
+          },
+          "2025": {
+            "net_pnl": 200.63,
+            "npf": 1.1167,
+            "trades": 86
+          }
+        }
+      },
+      "bootstrap_95ci": {
+        "is_valid": true,
+        "sample_size": 614,
+        "sample_size_warning": null,
+        "average_block_length": 7.0,
+        "num_resamples": 2000,
+        "seed": 42,
+        "pnl_is_dollars": true,
+        "annualization_factor": null,
+        "net_pnl_ci": {
+          "mean": -141.65,
+          "median": -151.72,
+          "std": 1283.26,
+          "ci_90_lower": -2235.2,
+          "ci_90_upper": 1981.67,
+          "ci_95_lower": -2602.39,
+          "ci_95_upper": 2407.8
+        },
+        "max_drawdown_pct_ci": {
+          "mean": 14.99,
+          "median": 13.62,
+          "std": 6.66,
+          "ci_90_lower": 6.65,
+          "ci_90_upper": 27.57,
+          "ci_95_lower": 5.96,
+          "ci_95_upper": 30.69
+        },
+        "max_drawdown_usd_ci": {
+          "mean": 1591.6,
+          "median": 1444.66,
+          "std": 678.21,
+          "ci_90_lower": 742.43,
+          "ci_90_upper": 2860.99,
+          "ci_95_lower": 663.56,
+          "ci_95_upper": 3207.75
+        },
+        "sharpe_ci": {
+          "mean": -0.0054,
+          "median": -0.0047,
+          "std": 0.0398,
+          "ci_90_lower": -0.0719,
+          "ci_90_upper": 0.0591,
+          "ci_95_lower": -0.0846,
+          "ci_95_upper": 0.0711
+        }
+      },
+      "combined": {
+        "variant_id": "E1_H4_H1_PULLBACK_2ATR_TRAIL",
+        "trades": 614,
+        "net_pnl": -96.47,
+        "npf": 0.9929,
+        "expectancy": -0.16,
+        "win_rate_pct": 49.02,
+        "per_trade_sharpe": -0.003,
+        "raw_one_sided_p_value": 0.529231
+      },
+      "multiple_testing": {
+        "variant_id": "E1_H4_H1_PULLBACK_2ATR_TRAIL",
+        "trades": 614,
+        "per_trade_sharpe": -0.003,
+        "raw_p_value": 0.529231,
+        "bh_fdr_q_value": 0.529231,
+        "bh_significant_5pct": false,
+        "k_trials": 4,
+        "deflated_sharpe_ratio": 0.14643,
+        "dsr_significant_5pct": false
+      }
+    },
+    {
+      "spec": {
+        "variant_id": "E2_D1_H4_H1_PULLBACK_FIXED",
+        "description": "D1 EMA20 + H4 EMA50 + H1 EMA20 pullback (07-20 UTC), 2.0x SL / 3.5x TP fixed.",
+        "require_d1_align": true,
+        "require_h4_align": true,
+        "h1_adx_min": 18.0,
+        "sl_atr_mult": 2.0,
+        "tp_atr_mult": 3.5,
+        "trail_atr_mult": 2.0,
+        "exit_mode": "FIXED",
+        "session_start_utc": 7,
+        "session_end_utc": 20,
+        "allow_short": true,
+        "pullback_mode": "H1_EMA20",
+        "initial_equity": 10000.0
+      },
+      "by_year": {
+        "2019": {
+          "variant_id": "E2_D1_H4_H1_PULLBACK_FIXED",
+          "trades": 0,
+          "net_pnl": 0,
+          "gross_pnl": 0,
+          "total_friction": 0,
+          "total_swap": 0,
+          "npf": 0.0,
+          "expectancy": 0.0,
+          "win_rate_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "buy_trades": 0,
+          "buy_net_pnl": 0,
+          "sell_trades": 0,
+          "sell_net_pnl": 0,
+          "per_trade_sharpe": 0.0,
+          "raw_one_sided_p_value": 1.0
+        },
+        "2020": {
+          "variant_id": "E2_D1_H4_H1_PULLBACK_FIXED",
+          "trades": 48,
+          "net_pnl": -239.42,
+          "gross_pnl": -106.94,
+          "total_friction": 132.48,
+          "total_swap": -16.4,
+          "npf": 0.8227,
+          "expectancy": -4.99,
+          "win_rate_pct": 35.42,
+          "max_dd_pct": 4.8,
+          "buy_trades": 48,
+          "buy_net_pnl": -239.42,
+          "sell_trades": 0,
+          "sell_net_pnl": 0,
+          "per_trade_sharpe": -0.0934,
+          "raw_one_sided_p_value": 0.741179
+        },
+        "2021": {
+          "variant_id": "E2_D1_H4_H1_PULLBACK_FIXED",
+          "trades": 33,
+          "net_pnl": 281.13,
+          "gross_pnl": 353.43,
+          "total_friction": 72.3,
+          "total_swap": 2.16,
+          "npf": 1.3294,
+          "expectancy": 8.52,
+          "win_rate_pct": 45.45,
+          "max_dd_pct": 3.93,
+          "buy_trades": 6,
+          "buy_net_pnl": 79.77,
+          "sell_trades": 27,
+          "sell_net_pnl": 201.36,
+          "per_trade_sharpe": 0.1367,
+          "raw_one_sided_p_value": 0.216217
+        },
+        "2022": {
+          "variant_id": "E2_D1_H4_H1_PULLBACK_FIXED",
+          "trades": 36,
+          "net_pnl": 297.27,
+          "gross_pnl": 391.71,
+          "total_friction": 94.44,
+          "total_swap": -8.5,
+          "npf": 1.3309,
+          "expectancy": 8.26,
+          "win_rate_pct": 47.22,
+          "max_dd_pct": 3.61,
+          "buy_trades": 36,
+          "buy_net_pnl": 297.27,
+          "sell_trades": 0,
+          "sell_net_pnl": 0,
+          "per_trade_sharpe": 0.1379,
+          "raw_one_sided_p_value": 0.203985
+        },
+        "2023": {
+          "variant_id": "E2_D1_H4_H1_PULLBACK_FIXED",
+          "trades": 51,
+          "net_pnl": 33.28,
+          "gross_pnl": 163.61,
+          "total_friction": 130.33,
+          "total_swap": -12.49,
+          "npf": 1.0239,
+          "expectancy": 0.65,
+          "win_rate_pct": 39.22,
+          "max_dd_pct": 3.08,
+          "buy_trades": 45,
+          "buy_net_pnl": 59.19,
+          "sell_trades": 6,
+          "sell_net_pnl": -25.91,
+          "per_trade_sharpe": 0.0114,
+          "raw_one_sided_p_value": 0.46766
+        },
+        "2024": {
+          "variant_id": "E2_D1_H4_H1_PULLBACK_FIXED",
+          "trades": 56,
+          "net_pnl": 405.59,
+          "gross_pnl": 521.09,
+          "total_friction": 115.5,
+          "total_swap": -15.68,
+          "npf": 1.2938,
+          "expectancy": 7.24,
+          "win_rate_pct": 44.64,
+          "max_dd_pct": 3.12,
+          "buy_trades": 55,
+          "buy_net_pnl": 448.79,
+          "sell_trades": 1,
+          "sell_net_pnl": -43.2,
+          "per_trade_sharpe": 0.1239,
+          "raw_one_sided_p_value": 0.176907
+        },
+        "2025": {
+          "variant_id": "E2_D1_H4_H1_PULLBACK_FIXED",
+          "trades": 50,
+          "net_pnl": 167.68,
+          "gross_pnl": 245.95,
+          "total_friction": 78.27,
+          "total_swap": -10.24,
+          "npf": 1.1534,
+          "expectancy": 3.35,
+          "win_rate_pct": 42.0,
+          "max_dd_pct": 3.23,
+          "buy_trades": 50,
+          "buy_net_pnl": 167.68,
+          "sell_trades": 0,
+          "sell_net_pnl": 0,
+          "per_trade_sharpe": 0.0675,
+          "raw_one_sided_p_value": 0.316641
+        }
+      },
+      "friction_stress": {
+        "1.5x": {
+          "2019": {
+            "net_pnl": 0,
+            "npf": 0.0,
+            "trades": 0
+          },
+          "2020": {
+            "net_pnl": -283.22,
+            "npf": 0.7916,
+            "trades": 48
+          },
+          "2021": {
+            "net_pnl": 270.07,
+            "npf": 1.3186,
+            "trades": 33
+          },
+          "2022": {
+            "net_pnl": 294.24,
+            "npf": 1.3281,
+            "trades": 36
+          },
+          "2023": {
+            "net_pnl": 6.43,
+            "npf": 1.0046,
+            "trades": 51
+          },
+          "2024": {
+            "net_pnl": 393.45,
+            "npf": 1.2833,
+            "trades": 56
+          },
+          "2025": {
+            "net_pnl": 174.8,
+            "npf": 1.1612,
+            "trades": 50
+          }
+        },
+        "2.0x": {
+          "2019": {
+            "net_pnl": 0,
+            "npf": 0.0,
+            "trades": 0
+          },
+          "2020": {
+            "net_pnl": -262.26,
+            "npf": 0.8035,
+            "trades": 48
+          },
+          "2021": {
+            "net_pnl": 267.75,
+            "npf": 1.3162,
+            "trades": 33
+          },
+          "2022": {
+            "net_pnl": 296.28,
+            "npf": 1.3327,
+            "trades": 36
+          },
+          "2023": {
+            "net_pnl": -19.96,
+            "npf": 0.9858,
+            "trades": 51
+          },
+          "2024": {
+            "net_pnl": 353.21,
+            "npf": 1.2528,
+            "trades": 56
+          },
+          "2025": {
+            "net_pnl": 142.92,
+            "npf": 1.1313,
+            "trades": 50
+          }
+        }
+      },
+      "bootstrap_95ci": {
+        "is_valid": true,
+        "sample_size": 274,
+        "sample_size_warning": null,
+        "average_block_length": 7.0,
+        "num_resamples": 2000,
+        "seed": 42,
+        "pnl_is_dollars": true,
+        "annualization_factor": null,
+        "net_pnl_ci": {
+          "mean": 937.53,
+          "median": 962.55,
+          "std": 764.4,
+          "ci_90_lower": -339.21,
+          "ci_90_upper": 2164.8,
+          "ci_95_lower": -573.12,
+          "ci_95_upper": 2391.83
+        },
+        "max_drawdown_pct_ci": {
+          "mean": 6.33,
+          "median": 5.82,
+          "std": 2.39,
+          "ci_90_lower": 3.48,
+          "ci_90_upper": 10.99,
+          "ci_95_lower": 3.2,
+          "ci_95_upper": 12.26
+        },
+        "max_drawdown_usd_ci": {
+          "mean": 678.74,
+          "median": 628.4,
+          "std": 244.91,
+          "ci_90_lower": 383.36,
+          "ci_90_upper": 1159.96,
+          "ci_95_lower": 354.25,
+          "ci_95_upper": 1286.55
+        },
+        "sharpe_ci": {
+          "mean": 0.0605,
+          "median": 0.0625,
+          "std": 0.0492,
+          "ci_90_lower": -0.0227,
+          "ci_90_upper": 0.139,
+          "ci_95_lower": -0.0377,
+          "ci_95_upper": 0.1548
+        }
+      },
+      "combined": {
+        "variant_id": "E2_D1_H4_H1_PULLBACK_FIXED",
+        "trades": 274,
+        "net_pnl": 945.53,
+        "npf": 1.1357,
+        "expectancy": 3.45,
+        "win_rate_pct": 41.97,
+        "per_trade_sharpe": 0.0613,
+        "raw_one_sided_p_value": 0.154975
+      },
+      "multiple_testing": {
+        "variant_id": "E2_D1_H4_H1_PULLBACK_FIXED",
+        "trades": 274,
+        "per_trade_sharpe": 0.0613,
+        "raw_p_value": 0.154975,
+        "bh_fdr_q_value": 0.206633,
+        "bh_significant_5pct": false,
+        "k_trials": 4,
+        "deflated_sharpe_ratio": 0.64176,
+        "dsr_significant_5pct": false
+      }
+    },
+    {
+      "spec": {
+        "variant_id": "E3_D1_H4_H1_PULLBACK_TRAIL",
+        "description": "D1 EMA20 + H4 EMA50 + H1 EMA20 pullback (07-20 UTC), 2.2x H1 ATR SL + BE@1R + 2.0x ATR trail.",
+        "require_d1_align": true,
+        "require_h4_align": true,
+        "h1_adx_min": 18.0,
+        "sl_atr_mult": 2.2,
+        "tp_atr_mult": 5.0,
+        "trail_atr_mult": 2.0,
+        "exit_mode": "ATR_TRAIL_1R",
+        "session_start_utc": 7,
+        "session_end_utc": 20,
+        "allow_short": true,
+        "pullback_mode": "H1_EMA20",
+        "initial_equity": 10000.0
+      },
+      "by_year": {
+        "2019": {
+          "variant_id": "E3_D1_H4_H1_PULLBACK_TRAIL",
+          "trades": 0,
+          "net_pnl": 0,
+          "gross_pnl": 0,
+          "total_friction": 0,
+          "total_swap": 0,
+          "npf": 0.0,
+          "expectancy": 0.0,
+          "win_rate_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "buy_trades": 0,
+          "buy_net_pnl": 0,
+          "sell_trades": 0,
+          "sell_net_pnl": 0,
+          "per_trade_sharpe": 0.0,
+          "raw_one_sided_p_value": 1.0
+        },
+        "2020": {
+          "variant_id": "E3_D1_H4_H1_PULLBACK_TRAIL",
+          "trades": 50,
+          "net_pnl": -135.72,
+          "gross_pnl": -18.97,
+          "total_friction": 116.75,
+          "total_swap": -12.75,
+          "npf": 0.8805,
+          "expectancy": -2.71,
+          "win_rate_pct": 46.0,
+          "max_dd_pct": 4.18,
+          "buy_trades": 50,
+          "buy_net_pnl": -135.72,
+          "sell_trades": 0,
+          "sell_net_pnl": 0,
+          "per_trade_sharpe": -0.0563,
+          "raw_one_sided_p_value": 0.654623
+        },
+        "2021": {
+          "variant_id": "E3_D1_H4_H1_PULLBACK_TRAIL",
+          "trades": 44,
+          "net_pnl": 110.0,
+          "gross_pnl": 202.09,
+          "total_friction": 92.09,
+          "total_swap": 2.85,
+          "npf": 1.137,
+          "expectancy": 2.5,
+          "win_rate_pct": 59.09,
+          "max_dd_pct": 3.71,
+          "buy_trades": 7,
+          "buy_net_pnl": -8.06,
+          "sell_trades": 37,
+          "sell_net_pnl": 118.06,
+          "per_trade_sharpe": 0.0522,
+          "raw_one_sided_p_value": 0.364625
+        },
+        "2022": {
+          "variant_id": "E3_D1_H4_H1_PULLBACK_TRAIL",
+          "trades": 38,
+          "net_pnl": 195.46,
+          "gross_pnl": 291.64,
+          "total_friction": 96.18,
+          "total_swap": -8.26,
+          "npf": 1.2486,
+          "expectancy": 5.14,
+          "win_rate_pct": 52.63,
+          "max_dd_pct": 4.68,
+          "buy_trades": 38,
+          "buy_net_pnl": 195.46,
+          "sell_trades": 0,
+          "sell_net_pnl": 0,
+          "per_trade_sharpe": 0.0913,
+          "raw_one_sided_p_value": 0.286744
+        },
+        "2023": {
+          "variant_id": "E3_D1_H4_H1_PULLBACK_TRAIL",
+          "trades": 51,
+          "net_pnl": 429.16,
+          "gross_pnl": 556.42,
+          "total_friction": 127.26,
+          "total_swap": -13.85,
+          "npf": 1.3776,
+          "expectancy": 8.41,
+          "win_rate_pct": 50.98,
+          "max_dd_pct": 2.54,
+          "buy_trades": 45,
+          "buy_net_pnl": 575.33,
+          "sell_trades": 6,
+          "sell_net_pnl": -146.17,
+          "per_trade_sharpe": 0.1311,
+          "raw_one_sided_p_value": 0.174498
+        },
+        "2024": {
+          "variant_id": "E3_D1_H4_H1_PULLBACK_TRAIL",
+          "trades": 58,
+          "net_pnl": 305.45,
+          "gross_pnl": 429.24,
+          "total_friction": 123.79,
+          "total_swap": -18.95,
+          "npf": 1.2679,
+          "expectancy": 5.27,
+          "win_rate_pct": 55.17,
+          "max_dd_pct": 1.85,
+          "buy_trades": 57,
+          "buy_net_pnl": 352.7,
+          "sell_trades": 1,
+          "sell_net_pnl": -47.25,
+          "per_trade_sharpe": 0.1031,
+          "raw_one_sided_p_value": 0.216208
+        },
+        "2025": {
+          "variant_id": "E3_D1_H4_H1_PULLBACK_TRAIL",
+          "trades": 60,
+          "net_pnl": 383.07,
+          "gross_pnl": 471.34,
+          "total_friction": 88.27,
+          "total_swap": -11.73,
+          "npf": 1.3491,
+          "expectancy": 6.38,
+          "win_rate_pct": 53.33,
+          "max_dd_pct": 2.21,
+          "buy_trades": 60,
+          "buy_net_pnl": 383.07,
+          "sell_trades": 0,
+          "sell_net_pnl": 0,
+          "per_trade_sharpe": 0.1251,
+          "raw_one_sided_p_value": 0.166198
+        }
+      },
+      "friction_stress": {
+        "1.5x": {
+          "2019": {
+            "net_pnl": 0,
+            "npf": 0.0,
+            "trades": 0
+          },
+          "2020": {
+            "net_pnl": -122.93,
+            "npf": 0.89,
+            "trades": 50
+          },
+          "2021": {
+            "net_pnl": 96.58,
+            "npf": 1.1207,
+            "trades": 44
+          },
+          "2022": {
+            "net_pnl": 195.74,
+            "npf": 1.2512,
+            "trades": 38
+          },
+          "2023": {
+            "net_pnl": 370.23,
+            "npf": 1.327,
+            "trades": 51
+          },
+          "2024": {
+            "net_pnl": 312.34,
+            "npf": 1.2781,
+            "trades": 58
+          },
+          "2025": {
+            "net_pnl": 393.02,
+            "npf": 1.3626,
+            "trades": 60
+          }
+        },
+        "2.0x": {
+          "2019": {
+            "net_pnl": 0,
+            "npf": 0.0,
+            "trades": 0
+          },
+          "2020": {
+            "net_pnl": -137.01,
+            "npf": 0.8781,
+            "trades": 50
+          },
+          "2021": {
+            "net_pnl": 95.76,
+            "npf": 1.1207,
+            "trades": 44
+          },
+          "2022": {
+            "net_pnl": 179.48,
+            "npf": 1.2317,
+            "trades": 38
+          },
+          "2023": {
+            "net_pnl": 353.94,
+            "npf": 1.3127,
+            "trades": 51
+          },
+          "2024": {
+            "net_pnl": 311.49,
+            "npf": 1.2789,
+            "trades": 58
+          },
+          "2025": {
+            "net_pnl": 385.52,
+            "npf": 1.3545,
+            "trades": 60
+          }
+        }
+      },
+      "bootstrap_95ci": {
+        "is_valid": true,
+        "sample_size": 301,
+        "sample_size_warning": null,
+        "average_block_length": 7.0,
+        "num_resamples": 2000,
+        "seed": 42,
+        "pnl_is_dollars": true,
+        "annualization_factor": null,
+        "net_pnl_ci": {
+          "mean": 1298.58,
+          "median": 1280.41,
+          "std": 804.39,
+          "ci_90_lower": -24.92,
+          "ci_90_upper": 2630.55,
+          "ci_95_lower": -260.42,
+          "ci_95_upper": 2907.3
+        },
+        "max_drawdown_pct_ci": {
+          "mean": 5.57,
+          "median": 5.11,
+          "std": 2.08,
+          "ci_90_lower": 3.1,
+          "ci_90_upper": 9.53,
+          "ci_95_lower": 2.83,
+          "ci_95_upper": 10.88
+        },
+        "max_drawdown_usd_ci": {
+          "mean": 604.6,
+          "median": 556.94,
+          "std": 215.98,
+          "ci_90_lower": 349.58,
+          "ci_90_upper": 1021.39,
+          "ci_95_lower": 318.06,
+          "ci_95_upper": 1156.64
+        },
+        "sharpe_ci": {
+          "mean": 0.0805,
+          "median": 0.0801,
+          "std": 0.049,
+          "ci_90_lower": -0.0016,
+          "ci_90_upper": 0.1616,
+          "ci_95_lower": -0.017,
+          "ci_95_upper": 0.1781
+        }
+      },
+      "combined": {
+        "variant_id": "E3_D1_H4_H1_PULLBACK_TRAIL",
+        "trades": 301,
+        "net_pnl": 1287.42,
+        "npf": 1.2111,
+        "expectancy": 4.28,
+        "win_rate_pct": 52.82,
+        "per_trade_sharpe": 0.0807,
+        "raw_one_sided_p_value": 0.080676
+      },
+      "multiple_testing": {
+        "variant_id": "E3_D1_H4_H1_PULLBACK_TRAIL",
+        "trades": 301,
+        "per_trade_sharpe": 0.0807,
+        "raw_p_value": 0.080676,
+        "bh_fdr_q_value": 0.161352,
+        "bh_significant_5pct": false,
+        "k_trials": 4,
+        "deflated_sharpe_ratio": 0.76898,
+        "dsr_significant_5pct": false
+      }
+    },
+    {
+      "spec": {
+        "variant_id": "E4_H4_DONCHIAN_RECLAIM_TRAIL",
+        "description": "H4 trend + H1 20-bar breakout-pullback reclaim (07-19 UTC), 2.0x H1 ATR SL + trail.",
+        "require_d1_align": false,
+        "require_h4_align": true,
+        "h1_adx_min": 20.0,
+        "sl_atr_mult": 2.0,
+        "tp_atr_mult": 4.5,
+        "trail_atr_mult": 2.0,
+        "exit_mode": "ATR_TRAIL_1R",
+        "session_start_utc": 7,
+        "session_end_utc": 19,
+        "allow_short": true,
+        "pullback_mode": "H1_DONCHIAN_RECLAIM",
+        "initial_equity": 10000.0
+      },
+      "by_year": {
+        "2019": {
+          "variant_id": "E4_H4_DONCHIAN_RECLAIM_TRAIL",
+          "trades": 49,
+          "net_pnl": 76.7,
+          "gross_pnl": 268.78,
+          "total_friction": 192.08,
+          "total_swap": -17.86,
+          "npf": 1.0668,
+          "expectancy": 1.57,
+          "win_rate_pct": 51.02,
+          "max_dd_pct": 4.31,
+          "buy_trades": 32,
+          "buy_net_pnl": 336.8,
+          "sell_trades": 17,
+          "sell_net_pnl": -260.1,
+          "per_trade_sharpe": 0.0265,
+          "raw_one_sided_p_value": 0.426335
+        },
+        "2020": {
+          "variant_id": "E4_H4_DONCHIAN_RECLAIM_TRAIL",
+          "trades": 59,
+          "net_pnl": -484.37,
+          "gross_pnl": -313.33,
+          "total_friction": 171.04,
+          "total_swap": -6.47,
+          "npf": 0.6533,
+          "expectancy": -8.21,
+          "win_rate_pct": 44.07,
+          "max_dd_pct": 5.8,
+          "buy_trades": 40,
+          "buy_net_pnl": 67.21,
+          "sell_trades": 19,
+          "sell_net_pnl": -551.58,
+          "per_trade_sharpe": -0.1838,
+          "raw_one_sided_p_value": 0.920969
+        },
+        "2021": {
+          "variant_id": "E4_H4_DONCHIAN_RECLAIM_TRAIL",
+          "trades": 68,
+          "net_pnl": -549.69,
+          "gross_pnl": -374.41,
+          "total_friction": 175.28,
+          "total_swap": -15.23,
+          "npf": 0.6833,
+          "expectancy": -8.08,
+          "win_rate_pct": 39.71,
+          "max_dd_pct": 7.62,
+          "buy_trades": 34,
+          "buy_net_pnl": -629.75,
+          "sell_trades": 34,
+          "sell_net_pnl": 80.06,
+          "per_trade_sharpe": -0.1467,
+          "raw_one_sided_p_value": 0.886852
+        },
+        "2022": {
+          "variant_id": "E4_H4_DONCHIAN_RECLAIM_TRAIL",
+          "trades": 65,
+          "net_pnl": 754.77,
+          "gross_pnl": 911.64,
+          "total_friction": 156.87,
+          "total_swap": -0.56,
+          "npf": 1.7412,
+          "expectancy": 11.61,
+          "win_rate_pct": 64.62,
+          "max_dd_pct": 2.03,
+          "buy_trades": 34,
+          "buy_net_pnl": 518.21,
+          "sell_trades": 31,
+          "sell_net_pnl": 236.56,
+          "per_trade_sharpe": 0.1941,
+          "raw_one_sided_p_value": 0.058811
+        },
+        "2023": {
+          "variant_id": "E4_H4_DONCHIAN_RECLAIM_TRAIL",
+          "trades": 58,
+          "net_pnl": 286.74,
+          "gross_pnl": 449.97,
+          "total_friction": 163.23,
+          "total_swap": -1.41,
+          "npf": 1.2211,
+          "expectancy": 4.94,
+          "win_rate_pct": 48.28,
+          "max_dd_pct": 4.18,
+          "buy_trades": 32,
+          "buy_net_pnl": 275.86,
+          "sell_trades": 26,
+          "sell_net_pnl": 10.88,
+          "per_trade_sharpe": 0.0795,
+          "raw_one_sided_p_value": 0.272496
+        },
+        "2024": {
+          "variant_id": "E4_H4_DONCHIAN_RECLAIM_TRAIL",
+          "trades": 65,
+          "net_pnl": 677.73,
+          "gross_pnl": 836.6,
+          "total_friction": 158.87,
+          "total_swap": -12.19,
+          "npf": 1.5084,
+          "expectancy": 10.43,
+          "win_rate_pct": 55.38,
+          "max_dd_pct": 2.96,
+          "buy_trades": 52,
+          "buy_net_pnl": 518.71,
+          "sell_trades": 13,
+          "sell_net_pnl": 159.02,
+          "per_trade_sharpe": 0.1745,
+          "raw_one_sided_p_value": 0.079704
+        },
+        "2025": {
+          "variant_id": "E4_H4_DONCHIAN_RECLAIM_TRAIL",
+          "trades": 54,
+          "net_pnl": 892.9,
+          "gross_pnl": 986.89,
+          "total_friction": 93.99,
+          "total_swap": -10.19,
+          "npf": 2.1657,
+          "expectancy": 16.54,
+          "win_rate_pct": 64.81,
+          "max_dd_pct": 1.54,
+          "buy_trades": 46,
+          "buy_net_pnl": 927.81,
+          "sell_trades": 8,
+          "sell_net_pnl": -34.91,
+          "per_trade_sharpe": 0.3142,
+          "raw_one_sided_p_value": 0.01047
+        }
+      },
+      "friction_stress": {
+        "1.5x": {
+          "2019": {
+            "net_pnl": 58.76,
+            "npf": 1.0518,
+            "trades": 49
+          },
+          "2020": {
+            "net_pnl": -493.65,
+            "npf": 0.6466,
+            "trades": 59
+          },
+          "2021": {
+            "net_pnl": -563.42,
+            "npf": 0.6756,
+            "trades": 68
+          },
+          "2022": {
+            "net_pnl": 646.06,
+            "npf": 1.6482,
+            "trades": 65
+          },
+          "2023": {
+            "net_pnl": 226.66,
+            "npf": 1.1732,
+            "trades": 58
+          },
+          "2024": {
+            "net_pnl": 613.76,
+            "npf": 1.4622,
+            "trades": 65
+          },
+          "2025": {
+            "net_pnl": 912.42,
+            "npf": 2.2309,
+            "trades": 54
+          }
+        },
+        "2.0x": {
+          "2019": {
+            "net_pnl": 34.78,
+            "npf": 1.0307,
+            "trades": 49
+          },
+          "2020": {
+            "net_pnl": -512.41,
+            "npf": 0.6357,
+            "trades": 59
+          },
+          "2021": {
+            "net_pnl": -586.94,
+            "npf": 0.6627,
+            "trades": 68
+          },
+          "2022": {
+            "net_pnl": 623.23,
+            "npf": 1.6204,
+            "trades": 65
+          },
+          "2023": {
+            "net_pnl": 197.55,
+            "npf": 1.1516,
+            "trades": 58
+          },
+          "2024": {
+            "net_pnl": 575.11,
+            "npf": 1.4331,
+            "trades": 65
+          },
+          "2025": {
+            "net_pnl": 875.83,
+            "npf": 2.1768,
+            "trades": 54
+          }
+        }
+      },
+      "bootstrap_95ci": {
+        "is_valid": true,
+        "sample_size": 418,
+        "sample_size_warning": null,
+        "average_block_length": 7.0,
+        "num_resamples": 2000,
+        "seed": 42,
+        "pnl_is_dollars": true,
+        "annualization_factor": null,
+        "net_pnl_ci": {
+          "mean": 1623.48,
+          "median": 1614.05,
+          "std": 1083.0,
+          "ci_90_lower": -119.65,
+          "ci_90_upper": 3393.16,
+          "ci_95_lower": -456.06,
+          "ci_95_upper": 3682.46
+        },
+        "max_drawdown_pct_ci": {
+          "mean": 7.44,
+          "median": 6.76,
+          "std": 3.0,
+          "ci_90_lower": 3.98,
+          "ci_90_upper": 13.57,
+          "ci_95_lower": 3.56,
+          "ci_95_upper": 14.87
+        },
+        "max_drawdown_usd_ci": {
+          "mean": 821.35,
+          "median": 750.2,
+          "std": 312.35,
+          "ci_90_lower": 459.64,
+          "ci_90_upper": 1440.24,
+          "ci_95_lower": 419.78,
+          "ci_95_upper": 1559.74
+        },
+        "sharpe_ci": {
+          "mean": 0.0677,
+          "median": 0.0683,
+          "std": 0.0446,
+          "ci_90_lower": -0.0053,
+          "ci_90_upper": 0.1384,
+          "ci_95_lower": -0.0198,
+          "ci_95_upper": 0.1502
+        }
+      },
+      "combined": {
+        "variant_id": "E4_H4_DONCHIAN_RECLAIM_TRAIL",
+        "trades": 418,
+        "net_pnl": 1654.78,
+        "npf": 1.1903,
+        "expectancy": 3.96,
+        "win_rate_pct": 52.39,
+        "per_trade_sharpe": 0.0697,
+        "raw_one_sided_p_value": 0.077058
+      },
+      "multiple_testing": {
+        "variant_id": "E4_H4_DONCHIAN_RECLAIM_TRAIL",
+        "trades": 418,
+        "per_trade_sharpe": 0.0697,
+        "raw_p_value": 0.077058,
+        "bh_fdr_q_value": 0.161352,
+        "bh_significant_5pct": false,
+        "k_trials": 4,
+        "deflated_sharpe_ratio": 0.73876,
+        "dsr_significant_5pct": false
+      }
+    }
+  ]
+}

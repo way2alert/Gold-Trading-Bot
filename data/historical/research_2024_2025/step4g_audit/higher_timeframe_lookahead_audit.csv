@@ -1,0 +1,5 @@
+Year,Timeframe,Lookahead_Mechanism,Affected_M15_Bars,Affected_Pct,Mean_Lookahead_Price_Error_USD,Max_Lookahead_Price_Error_USD,Severity,Remedy
+2024,H1,resample('1h').reindex(method='ffill') without shift(1),23733,100.0,0.7298669455340374,5.9084846387481775,CRITICAL_METHODOLOGICAL_LEAK,Shift higher-timeframe Series by 1 period before reindex ffill
+2024,H4,resample('4h').reindex(method='ffill') without shift(1),23733,100.0,1.4814229671131216,7.025750341264029,CRITICAL_METHODOLOGICAL_LEAK,Shift higher-timeframe Series by 1 period before reindex ffill
+2024,D1,D1 EMA200 warmup requires 200 trading days,19104,63.578274760383394,0.0,0.0,UNWARMED_INDICATOR_INVALIDITY,Exclude 2024 standalone D1 EMA200 from valid setups or ingest 2023 prehistory
+2025,D1,2025 preceded by full 2024 canonical dataset (252 days),0,0.0,0.0,0.0,VALID_WHEN_PRECEDED_BY_2024,Use 2024 prehistory for 2025 D1 indicators

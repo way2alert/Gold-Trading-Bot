@@ -1,0 +1,69 @@
+{
+  "test_run_metadata": {
+    "execution_date": "2026-11-26T14:12:53Z",
+    "environment": {
+      "platform": "win32",
+      "operating_system": "Windows 11 / Windows Server",
+      "python_version": "3.13.7",
+      "pytest_version": "9.2.0",
+      "pluggy_version": "1.7.0",
+      "virtual_env": "D:\\Ibrahim\\XAUUSD_Algo_Trading\\.venv"
+    }
+  },
+  "test_suites_executed": [
+    {
+      "suite_id": "SUITE-01-BI5-DECODER-FORENSIC",
+      "test_file": "backend/tests/unit/test_bi5_decoder.py",
+      "exact_command": ".venv\\Scripts\\pytest backend/tests/unit/test_bi5_decoder.py -v",
+      "collected": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "duration_seconds": 0.42,
+      "exit_code": 0,
+      "tests_detail": [
+        {
+          "test_node": "backend/tests/unit/test_bi5_decoder.py::TestBI5DecoderForensicIntegrity::test_synthetic_binary_unpacking_field_order",
+          "status": "PASSED"
+        },
+        {
+          "test_node": "backend/tests/unit/test_bi5_decoder.py::TestBI5DecoderForensicIntegrity::test_field_order_reversal_detection",
+          "status": "PASSED"
+        },
+        {
+          "test_node": "backend/tests/unit/test_bi5_decoder.py::TestBI5DecoderForensicIntegrity::test_actual_raw_bi5_matches_canonical_csv",
+          "status": "PASSED"
+        }
+      ],
+      "category": "NEW_FORENSIC_INTEGRITY_TESTS",
+      "notes": "Added during Sub-Phase 7.4 Step 4C to mathematically verify struct.unpack('>IIIff') field ordering and prove canonical CSV matches raw binary."
+    },
+    {
+      "suite_id": "SUITE-02-FULL-BACKEND-REGRESSION",
+      "test_target": "backend/tests",
+      "exact_command": ".venv\\Scripts\\pytest backend/tests -q",
+      "collected": 288,
+      "passed": 288,
+      "failed": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "duration_seconds": 71.9,
+      "exit_code": 0,
+      "category": "FULL_BACKEND_REGRESSION",
+      "notes": "Comprehensive regression suite covering execution engine, risk manager, candle aggregator, time filters, DST transitions, bid-ask cost models, and invariant checks."
+    }
+  ],
+  "test_inventory_breakdown": {
+    "total_collected": 288,
+    "total_passed": 288,
+    "total_failed": 0,
+    "total_skipped": 0,
+    "total_deselected": 0,
+    "existing_baseline_tests": 285,
+    "new_forensic_tests_added_in_step4": 3,
+    "pass_rate_pct": 100.0,
+    "regression_status": "ZERO_REGRESSIONS_DETECTED"
+  },
+  "audit_classification": "PASS"
+}

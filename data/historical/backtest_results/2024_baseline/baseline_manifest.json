@@ -1,0 +1,229 @@
+{
+  "manifest_version": "1.0",
+  "sub_phase": "7.3C",
+  "pipeline_completed_at_utc": "2026-11-25T08:16:14.571083+00:00",
+  "status": "COMPLETED",
+  "mode": "PAPER_HISTORICAL_SIMULATION_ONLY",
+  "preflight": {
+    "timestamp_utc": "2026-11-25T07:52:37.486639+00:00",
+    "status": "ALL_PREFLIGHT_CHECKS_PASSED",
+    "checks": {
+      "initial_equity": {
+        "status": "PASSED",
+        "configured_initial_equity": 10000.0,
+        "schema_default_equity": 10000.0,
+        "is_sourced_from_config": true,
+        "detail": "Verified initial equity of $10,000.00 is sourced consistently from BacktestConfiguration schema."
+      },
+      "statistical_metrics": {
+        "status": "PASSED",
+        "implemented_measures": [
+          "win_rate",
+          "profit_factor_gross",
+          "profit_factor_net",
+          "expectancy_per_trade",
+          "max_drawdown_absolute",
+          "max_drawdown_pct",
+          "realized_risk_reward_ratio",
+          "average_win",
+          "average_loss",
+          "max_consecutive_wins",
+          "max_consecutive_losses",
+          "long_vs_short_breakdown",
+          "average_holding_duration_minutes",
+          "durbin_watson_statistic",
+          "autocorrelation_lag1",
+          "sharpe_ratio",
+          "sharpe_standard_error",
+          "sharpe_95_ci",
+          "sample_size_adequacy_assessment",
+          "friction_reconciliation_identity",
+          "equity_reconciliation_identity"
+        ],
+        "missing_critical_measures": [],
+        "theoretical_extensions_and_limitations": [
+          "Sortino ratio confidence interval (downside deviation bootstrap not standard in linear OLS)",
+          "Ljung-Box higher-order multi-lag serial correlation test (k > 1)",
+          "Block / stationary bootstrap for equity curve under serial correlation",
+          "Deflated Sharpe Ratio / White's Reality Check for selection bias (k=1 in frozen baseline)"
+        ],
+        "detail": "All required performance metrics, exact accounting identities, Durbin-Watson serial correlation, and Sharpe confidence intervals are fully implemented."
+      },
+      "canonical_hashes": {
+        "status": "PASSED",
+        "bid_sha256": "71db6fe7a3d8fb0a9934b584b715906b1d15e463d54df7d9d22fd93cf2eaa899",
+        "ask_sha256": "3898650b5491f2741fd2c6a80eb961ffb98158abf2009caf00a3436cc0675734",
+        "bid_path": "D:\\Ibrahim\\XAUUSD_Algo_Trading\\data\\historical\\dukascopy_archive\\normalized_csv\\annual\\xauusd_m1_bid_20240101_20241231.csv",
+        "ask_path": "D:\\Ibrahim\\XAUUSD_Algo_Trading\\data\\historical\\dukascopy_archive\\normalized_csv\\annual\\xauusd_m1_ask_20240101_20241231.csv",
+        "detail": "Canonical BID and ASK CSV datasets verified 100% bit-for-bit against approved fingerprints."
+      },
+      "boundaries_warmup_costs": {
+        "status": "PASSED",
+        "is_period": "2024-01-01 00:00:00 UTC to 2024-06-30 23:59:59 UTC (Jan 1-12 warmup, boundary liquidation)",
+        "oos_period": "2024-07-01 00:00:00 UTC to 2024-12-31 23:59:59 UTC (June 17+ warmup prebuffer, 0 June trades/P&L)",
+        "full_year_period": "2024-01-01 00:00:00 UTC to 2024-12-31 23:59:59 UTC (continuous account & positions)",
+        "account_isolation_verified": true,
+        "cost_assumptions_verified": true,
+        "cost_values": {
+          "commission_per_lot": 5.0,
+          "swap_long_per_lot_day": -12.5,
+          "swap_short_per_lot_day": 4.2,
+          "entry_slippage_points": 5.0,
+          "exit_slippage_points": 5.0,
+          "gap_slippage_points": 5.0,
+          "max_allowed_spread_points": 80.0
+        }
+      },
+      "safety_and_strategy_invariants": {
+        "status": "PASSED",
+        "mode": "HISTORICAL_STRATEGY",
+        "risk_per_trade_pct": 0.5,
+        "max_daily_loss_pct": 1.5,
+        "max_consecutive_losses": 2,
+        "max_daily_trades": 3,
+        "sl_atr_multiplier": 1.5,
+        "tp_atr_multiplier": 3.0,
+        "adx_threshold": 22.0,
+        "use_gemini_filter": false,
+        "detail": "Verified Phase 3 deterministic strategy rules, multi-timeframe trend alignment, and Phase 4 risk invariants remain 100% frozen."
+      }
+    }
+  },
+  "spread_summary": {
+    "symbol": "XAUUSD",
+    "total_bid_bars": 355892,
+    "total_ask_bars": 355892,
+    "matched_bars_count": 355892,
+    "unmatched_bid_count": 0,
+    "unmatched_ask_count": 0,
+    "min_spread_pts": 0.1,
+    "mean_spread_pts": 38.44,
+    "median_spread_pts": 38.0,
+    "std_spread_pts": 8.44,
+    "p90_spread_pts": 44.7,
+    "p95_spread_pts": 48.7,
+    "p99_spread_pts": 62.0,
+    "max_spread_pts": 598.1,
+    "mean_spread_usd": 0.3844,
+    "median_spread_usd": 0.38
+  },
+  "performance_comparison": {
+    "initial_equity": {
+      "in_sample": 10000.0,
+      "out_of_sample": 10000.0,
+      "full_year": 10000.0
+    },
+    "final_equity": {
+      "in_sample": 7121.59,
+      "out_of_sample": 8265.52,
+      "full_year": 5947.54
+    },
+    "net_pnl": {
+      "in_sample": -2878.41,
+      "out_of_sample": -1734.48,
+      "full_year": -4052.46
+    },
+    "gross_pnl": {
+      "in_sample": -436.2,
+      "out_of_sample": 729.07,
+      "full_year": 144.76
+    },
+    "total_friction_cost": {
+      "in_sample": 2442.21,
+      "out_of_sample": 2463.55,
+      "full_year": 4197.22
+    },
+    "total_trades": {
+      "in_sample": 202,
+      "out_of_sample": 220,
+      "full_year": 423
+    },
+    "win_rate_pct": {
+      "in_sample": 29.7,
+      "out_of_sample": 34.09,
+      "full_year": 32.15
+    },
+    "profit_factor_gross": {
+      "in_sample": 0.92,
+      "out_of_sample": 1.13,
+      "full_year": 1.02
+    },
+    "profit_factor_net": {
+      "in_sample": 0.6,
+      "out_of_sample": 0.77,
+      "full_year": 0.68
+    },
+    "expectancy_per_trade": {
+      "in_sample": -14.25,
+      "out_of_sample": -7.88,
+      "full_year": -9.58
+    },
+    "max_drawdown_pct": {
+      "in_sample": 29.35,
+      "out_of_sample": 17.34,
+      "full_year": 41.01
+    },
+    "max_drawdown_absolute": {
+      "in_sample": 2958.38,
+      "out_of_sample": 1734.48,
+      "full_year": 4133.87
+    },
+    "durbin_watson_statistic": {
+      "in_sample": 1.92,
+      "out_of_sample": 1.8,
+      "full_year": 1.88
+    },
+    "autocorrelation_lag1": {
+      "in_sample": -0.02,
+      "out_of_sample": 0.085,
+      "full_year": 0.024
+    },
+    "sharpe_95_ci": {
+      "in_sample": [
+        -5.44,
+        -4.43
+      ],
+      "out_of_sample": [
+        -2.82,
+        -2.27
+      ],
+      "full_year": [
+        -3.9,
+        -3.37
+      ]
+    },
+    "is_accounting_reconciled": {
+      "in_sample": true,
+      "out_of_sample": true,
+      "full_year": true
+    }
+  },
+  "boundary_comparison": {
+    "spliced_trades_count": 422,
+    "continuous_trades_count": 423,
+    "trade_count_difference": 1,
+    "spliced_net_pnl": -4612.89,
+    "continuous_net_pnl": -4052.46,
+    "net_pnl_difference": 560.43,
+    "is_boundary_trade_liquidated": false,
+    "boundary_explanation": "Zero boundary position discrepancy observed."
+  },
+  "artifact_paths": {
+    "in_sample": {
+      "summary": "D:\\Ibrahim\\XAUUSD_Algo_Trading\\data\\historical\\backtest_results\\2024_baseline\\is_summary.json",
+      "trades": "D:\\Ibrahim\\XAUUSD_Algo_Trading\\data\\historical\\backtest_results\\2024_baseline\\is_trades.csv",
+      "equity_curve": "D:\\Ibrahim\\XAUUSD_Algo_Trading\\data\\historical\\backtest_results\\2024_baseline\\is_equity_curve.csv"
+    },
+    "out_of_sample": {
+      "summary": "D:\\Ibrahim\\XAUUSD_Algo_Trading\\data\\historical\\backtest_results\\2024_baseline\\oos_summary.json",
+      "trades": "D:\\Ibrahim\\XAUUSD_Algo_Trading\\data\\historical\\backtest_results\\2024_baseline\\oos_trades.csv",
+      "equity_curve": "D:\\Ibrahim\\XAUUSD_Algo_Trading\\data\\historical\\backtest_results\\2024_baseline\\oos_equity_curve.csv"
+    },
+    "full_year": {
+      "summary": "D:\\Ibrahim\\XAUUSD_Algo_Trading\\data\\historical\\backtest_results\\2024_baseline\\full_year_summary.json",
+      "trades": "D:\\Ibrahim\\XAUUSD_Algo_Trading\\data\\historical\\backtest_results\\2024_baseline\\full_year_trades.csv",
+      "equity_curve": "D:\\Ibrahim\\XAUUSD_Algo_Trading\\data\\historical\\backtest_results\\2024_baseline\\full_year_equity_curve.csv"
+    },
+    "boundary_reconciliation": "D:\\Ibrahim\\XAUUSD_Algo_Trading\\data\\historical\\backtest_results\\2024_baseline\\boundary_reconciliation.json"
+  }
+}

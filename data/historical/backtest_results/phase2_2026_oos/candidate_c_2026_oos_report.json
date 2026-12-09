@@ -1,0 +1,853 @@
+{
+  "status": "COMPLETED",
+  "generated_at_utc": "2026-12-03T06:06:11.453050+00:00",
+  "strategy_config": {
+    "variant": "CANDIDATE_C_H1_M15",
+    "signal_timeframe": "H1",
+    "confirmation_timeframe": "M15",
+    "session_mode": "ALL_SESSIONS",
+    "adx_threshold": 22.0,
+    "rsi_bullish_min": 45.0,
+    "rsi_bullish_max": 68.0,
+    "rsi_bearish_min": 32.0,
+    "rsi_bearish_max": 55.0,
+    "atr_sl_multiplier": 1.5,
+    "atr_tp_multiplier": 3.0,
+    "max_allowed_spread_points": 80.0,
+    "min_h1_warmup_bars": 200
+  },
+  "backtest_config": {
+    "symbol": "XAUUSD",
+    "mode": "HISTORICAL_STRATEGY",
+    "initial_equity": 10000.0,
+    "risk_per_trade_pct": 0.5,
+    "max_daily_loss_pct": 1.5,
+    "max_daily_trades": 3,
+    "max_consecutive_losses": 2,
+    "timestamp_convention": "START_OF_BAR",
+    "require_h1_warmup": true,
+    "min_h1_warmup_bars": 200,
+    "execution_model": "BID_ASK_MATCHED",
+    "max_allowed_spread_points": 80.0,
+    "spread_points": 30.0,
+    "slippage_points": 5.0,
+    "entry_slippage_points": 5.0,
+    "exit_slippage_points": 5.0,
+    "gap_slippage_points": 10.0,
+    "commission_per_lot": 5.0,
+    "swap_long_per_lot_day": -12.5,
+    "swap_short_per_lot_day": 4.2,
+    "eval_start_utc": null,
+    "atr_sl_multiplier": 1.5,
+    "atr_tp_multiplier": 3.0,
+    "rsi_bullish_min": 45.0,
+    "rsi_bullish_max": 68.0,
+    "rsi_bearish_min": 32.0,
+    "rsi_bearish_max": 55.0,
+    "adx_threshold": 22.0,
+    "use_gemini_filter": false,
+    "is_ai_assisted": false,
+    "intrabar_policy": "PESSIMISTIC"
+  },
+  "dataset_integrity": {
+    "acquisition_period": "2026-01-01 00:00:00 UTC to 2026-12-01 23:59:59 UTC",
+    "matched_bars_count": 325719,
+    "total_h1_bars": 5281,
+    "warmup_completion_utc": "2026-01-14T15:00:00+00:00",
+    "canonical_bid_sha256": "0a538a619c872b72fc35e5275a787c689d12e4e607341d50d40a22f4dd3d9ff7",
+    "canonical_ask_sha256": "c497b5309926ee0a7c8caa2325e7e46edb927862c3389459f193933a1617ba42",
+    "zero_2025_leakage_verified": true
+  },
+  "base_metrics": {
+    "cost_multiplier": 1.0,
+    "initial_equity": 10000.0,
+    "final_equity": 10126.93,
+    "net_pnl_usd": 126.93,
+    "return_pct": 1.27,
+    "gross_pnl_usd": 270.26,
+    "total_friction_usd": 143.33,
+    "spread_cost_usd": 120.03,
+    "slippage_cost_usd": 13.95,
+    "commission_usd": 8.25,
+    "swap_usd": -1.1,
+    "trade_count": 134,
+    "win_rate_pct": 35.82,
+    "gross_profit_factor": 1.0885,
+    "net_profit_factor": 1.0403,
+    "expectancy_usd_per_trade": 0.95,
+    "max_drawdown_pct": 5.29,
+    "max_drawdown_usd": 546.5,
+    "risk_reward_ratio": 1.86,
+    "average_win_usd": 68.32,
+    "average_loss_usd": 36.66,
+    "max_consecutive_wins": 3,
+    "max_consecutive_losses": 7,
+    "accounting_reconciliation_error": 0.0,
+    "is_fully_reconciled": true,
+    "avg_holding_duration_minutes": 974.2,
+    "buy_trade_count": 59,
+    "buy_net_pnl_usd": -106.51,
+    "buy_win_rate_pct": 33.9,
+    "sell_trade_count": 75,
+    "sell_net_pnl_usd": 233.44,
+    "sell_win_rate_pct": 37.33,
+    "buy_share_pct": 44.03,
+    "sell_share_pct": 55.97,
+    "monthly_breakdown": [
+      {
+        "period_key": "2026-01",
+        "trades_count": 7,
+        "winning_trades": 3,
+        "losing_trades": 4,
+        "gross_pnl": 70.51,
+        "net_pnl": 64.54,
+        "friction": 5.97,
+        "commission": 0.4,
+        "return_pct": 0.0
+      },
+      {
+        "period_key": "2026-02",
+        "trades_count": 4,
+        "winning_trades": 1,
+        "losing_trades": 3,
+        "gross_pnl": -56.27,
+        "net_pnl": -59.47,
+        "friction": 3.2,
+        "commission": 0.2,
+        "return_pct": 0.0
+      },
+      {
+        "period_key": "2026-03",
+        "trades_count": 8,
+        "winning_trades": 5,
+        "losing_trades": 3,
+        "gross_pnl": 261.52,
+        "net_pnl": 252.86,
+        "friction": 8.66,
+        "commission": 0.4,
+        "return_pct": 0.0
+      },
+      {
+        "period_key": "2026-04",
+        "trades_count": 10,
+        "winning_trades": 2,
+        "losing_trades": 8,
+        "gross_pnl": -155.48,
+        "net_pnl": -164.9,
+        "friction": 9.42,
+        "commission": 0.55,
+        "return_pct": 0.0
+      },
+      {
+        "period_key": "2026-05",
+        "trades_count": 14,
+        "winning_trades": 4,
+        "losing_trades": 10,
+        "gross_pnl": -74.76,
+        "net_pnl": -89.33,
+        "friction": 14.57,
+        "commission": 0.75,
+        "return_pct": 0.0
+      },
+      {
+        "period_key": "2026-06",
+        "trades_count": 15,
+        "winning_trades": 7,
+        "losing_trades": 8,
+        "gross_pnl": 215.7,
+        "net_pnl": 203.19,
+        "friction": 12.51,
+        "commission": 0.8,
+        "return_pct": 0.0
+      },
+      {
+        "period_key": "2026-07",
+        "trades_count": 19,
+        "winning_trades": 5,
+        "losing_trades": 14,
+        "gross_pnl": -168.52,
+        "net_pnl": -200.06,
+        "friction": 31.54,
+        "commission": 1.45,
+        "return_pct": 0.0
+      },
+      {
+        "period_key": "2026-08",
+        "trades_count": 14,
+        "winning_trades": 5,
+        "losing_trades": 9,
+        "gross_pnl": 85.01,
+        "net_pnl": 71.64,
+        "friction": 13.37,
+        "commission": 0.75,
+        "return_pct": 0.0
+      },
+      {
+        "period_key": "2026-09",
+        "trades_count": 12,
+        "winning_trades": 4,
+        "losing_trades": 8,
+        "gross_pnl": -22.18,
+        "net_pnl": -34.96,
+        "friction": 12.78,
+        "commission": 0.65,
+        "return_pct": 0.0
+      },
+      {
+        "period_key": "2026-10",
+        "trades_count": 13,
+        "winning_trades": 3,
+        "losing_trades": 10,
+        "gross_pnl": -141.91,
+        "net_pnl": -159.25,
+        "friction": 17.34,
+        "commission": 1.2,
+        "return_pct": 0.0
+      },
+      {
+        "period_key": "2026-11",
+        "trades_count": 17,
+        "winning_trades": 9,
+        "losing_trades": 8,
+        "gross_pnl": 287.59,
+        "net_pnl": 274.16,
+        "friction": 13.43,
+        "commission": 1.05,
+        "return_pct": 0.0
+      },
+      {
+        "period_key": "2026-12",
+        "trades_count": 1,
+        "winning_trades": 0,
+        "losing_trades": 1,
+        "gross_pnl": -30.95,
+        "net_pnl": -31.49,
+        "friction": 0.54,
+        "commission": 0.05,
+        "return_pct": 0.0
+      }
+    ],
+    "first_trade_entry_utc": "2026-01-15T12:00:00+00:00",
+    "last_trade_exit_utc": "2026-12-01T16:02:00+00:00"
+  },
+  "cost_sensitivity_stress": [
+    {
+      "cost_multiplier": 1.5,
+      "initial_equity": 10000.0,
+      "final_equity": 10085.45,
+      "net_pnl_usd": 85.45,
+      "return_pct": 0.85,
+      "gross_pnl_usd": 238.1,
+      "total_friction_usd": 152.65,
+      "spread_cost_usd": 119.12,
+      "slippage_cost_usd": 20.65,
+      "commission_usd": 11.78,
+      "swap_usd": -1.1,
+      "trade_count": 134,
+      "win_rate_pct": 35.82,
+      "gross_profit_factor": 1.0779,
+      "net_profit_factor": 1.027,
+      "expectancy_usd_per_trade": 0.64,
+      "max_drawdown_pct": 5.67,
+      "max_drawdown_usd": 585.81,
+      "risk_reward_ratio": 1.84,
+      "average_win_usd": 67.61,
+      "average_loss_usd": 36.74,
+      "max_consecutive_wins": 3,
+      "max_consecutive_losses": 7,
+      "accounting_reconciliation_error": 0.0,
+      "is_fully_reconciled": true,
+      "avg_holding_duration_minutes": 974.2,
+      "buy_trade_count": 59,
+      "buy_net_pnl_usd": -111.1,
+      "buy_win_rate_pct": 33.9,
+      "sell_trade_count": 75,
+      "sell_net_pnl_usd": 196.55,
+      "sell_win_rate_pct": 37.33,
+      "buy_share_pct": 44.03,
+      "sell_share_pct": 55.97,
+      "monthly_breakdown": [
+        {
+          "period_key": "2026-01",
+          "trades_count": 7,
+          "winning_trades": 3,
+          "losing_trades": 4,
+          "gross_pnl": 70.53,
+          "net_pnl": 64.08,
+          "friction": 6.45,
+          "commission": 0.57,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-02",
+          "trades_count": 4,
+          "winning_trades": 1,
+          "losing_trades": 3,
+          "gross_pnl": -56.26,
+          "net_pnl": -59.76,
+          "friction": 3.5,
+          "commission": 0.28,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-03",
+          "trades_count": 8,
+          "winning_trades": 5,
+          "losing_trades": 3,
+          "gross_pnl": 261.49,
+          "net_pnl": 252.42,
+          "friction": 9.07,
+          "commission": 0.56,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-04",
+          "trades_count": 10,
+          "winning_trades": 2,
+          "losing_trades": 8,
+          "gross_pnl": -155.46,
+          "net_pnl": -165.6,
+          "friction": 10.14,
+          "commission": 0.78,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-05",
+          "trades_count": 14,
+          "winning_trades": 4,
+          "losing_trades": 10,
+          "gross_pnl": -74.73,
+          "net_pnl": -90.24,
+          "friction": 15.51,
+          "commission": 1.06,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-06",
+          "trades_count": 15,
+          "winning_trades": 7,
+          "losing_trades": 8,
+          "gross_pnl": 215.73,
+          "net_pnl": 202.32,
+          "friction": 13.41,
+          "commission": 1.13,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-07",
+          "trades_count": 19,
+          "winning_trades": 5,
+          "losing_trades": 14,
+          "gross_pnl": -168.42,
+          "net_pnl": -202.0,
+          "friction": 33.58,
+          "commission": 2.13,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-08",
+          "trades_count": 14,
+          "winning_trades": 5,
+          "losing_trades": 9,
+          "gross_pnl": 85.04,
+          "net_pnl": 70.78,
+          "friction": 14.26,
+          "commission": 1.06,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-09",
+          "trades_count": 12,
+          "winning_trades": 4,
+          "losing_trades": 8,
+          "gross_pnl": -22.2,
+          "net_pnl": -35.78,
+          "friction": 13.58,
+          "commission": 0.92,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-10",
+          "trades_count": 13,
+          "winning_trades": 3,
+          "losing_trades": 10,
+          "gross_pnl": -174.36,
+          "net_pnl": -192.27,
+          "friction": 17.91,
+          "commission": 1.71,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-11",
+          "trades_count": 17,
+          "winning_trades": 9,
+          "losing_trades": 8,
+          "gross_pnl": 287.68,
+          "net_pnl": 273.05,
+          "friction": 14.63,
+          "commission": 1.51,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-12",
+          "trades_count": 1,
+          "winning_trades": 0,
+          "losing_trades": 1,
+          "gross_pnl": -30.94,
+          "net_pnl": -31.55,
+          "friction": 0.61,
+          "commission": 0.07,
+          "return_pct": 0.0
+        }
+      ],
+      "first_trade_entry_utc": "2026-01-15T12:00:00+00:00",
+      "last_trade_exit_utc": "2026-12-01T16:02:00+00:00",
+      "scenario": "STRESS_PLUS_50_PCT"
+    },
+    {
+      "cost_multiplier": 2.0,
+      "initial_equity": 10000.0,
+      "final_equity": 10073.37,
+      "net_pnl_usd": 73.37,
+      "return_pct": 0.73,
+      "gross_pnl_usd": 237.79,
+      "total_friction_usd": 164.42,
+      "spread_cost_usd": 119.12,
+      "slippage_cost_usd": 27.8,
+      "commission_usd": 16.4,
+      "swap_usd": -1.1,
+      "trade_count": 134,
+      "win_rate_pct": 35.82,
+      "gross_profit_factor": 1.0778,
+      "net_profit_factor": 1.0232,
+      "expectancy_usd_per_trade": 0.55,
+      "max_drawdown_pct": 5.76,
+      "max_drawdown_usd": 595.19,
+      "risk_reward_ratio": 1.83,
+      "average_win_usd": 67.55,
+      "average_loss_usd": 36.85,
+      "max_consecutive_wins": 3,
+      "max_consecutive_losses": 7,
+      "accounting_reconciliation_error": 0.0,
+      "is_fully_reconciled": true,
+      "avg_holding_duration_minutes": 974.2,
+      "buy_trade_count": 59,
+      "buy_net_pnl_usd": -116.61,
+      "buy_win_rate_pct": 33.9,
+      "sell_trade_count": 75,
+      "sell_net_pnl_usd": 189.98,
+      "sell_win_rate_pct": 37.33,
+      "buy_share_pct": 44.03,
+      "sell_share_pct": 55.97,
+      "monthly_breakdown": [
+        {
+          "period_key": "2026-01",
+          "trades_count": 7,
+          "winning_trades": 3,
+          "losing_trades": 4,
+          "gross_pnl": 70.51,
+          "net_pnl": 63.49,
+          "friction": 7.02,
+          "commission": 0.8,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-02",
+          "trades_count": 4,
+          "winning_trades": 1,
+          "losing_trades": 3,
+          "gross_pnl": -56.27,
+          "net_pnl": -60.12,
+          "friction": 3.85,
+          "commission": 0.4,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-03",
+          "trades_count": 8,
+          "winning_trades": 5,
+          "losing_trades": 3,
+          "gross_pnl": 261.5,
+          "net_pnl": 251.89,
+          "friction": 9.61,
+          "commission": 0.8,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-04",
+          "trades_count": 10,
+          "winning_trades": 2,
+          "losing_trades": 8,
+          "gross_pnl": -155.49,
+          "net_pnl": -166.46,
+          "friction": 10.97,
+          "commission": 1.1,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-05",
+          "trades_count": 14,
+          "winning_trades": 4,
+          "losing_trades": 10,
+          "gross_pnl": -74.78,
+          "net_pnl": -91.4,
+          "friction": 16.62,
+          "commission": 1.5,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-06",
+          "trades_count": 15,
+          "winning_trades": 7,
+          "losing_trades": 8,
+          "gross_pnl": 215.69,
+          "net_pnl": 201.18,
+          "friction": 14.51,
+          "commission": 1.6,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-07",
+          "trades_count": 19,
+          "winning_trades": 5,
+          "losing_trades": 14,
+          "gross_pnl": -168.49,
+          "net_pnl": -204.23,
+          "friction": 35.74,
+          "commission": 2.9,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-08",
+          "trades_count": 14,
+          "winning_trades": 5,
+          "losing_trades": 9,
+          "gross_pnl": 84.98,
+          "net_pnl": 69.66,
+          "friction": 15.32,
+          "commission": 1.5,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-09",
+          "trades_count": 12,
+          "winning_trades": 4,
+          "losing_trades": 8,
+          "gross_pnl": -22.2,
+          "net_pnl": -36.73,
+          "friction": 14.53,
+          "commission": 1.3,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-10",
+          "trades_count": 13,
+          "winning_trades": 3,
+          "losing_trades": 10,
+          "gross_pnl": -174.41,
+          "net_pnl": -193.94,
+          "friction": 19.53,
+          "commission": 2.3,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-11",
+          "trades_count": 17,
+          "winning_trades": 9,
+          "losing_trades": 8,
+          "gross_pnl": 287.7,
+          "net_pnl": 271.67,
+          "friction": 16.03,
+          "commission": 2.1,
+          "return_pct": 0.0
+        },
+        {
+          "period_key": "2026-12",
+          "trades_count": 1,
+          "winning_trades": 0,
+          "losing_trades": 1,
+          "gross_pnl": -30.95,
+          "net_pnl": -31.64,
+          "friction": 0.69,
+          "commission": 0.1,
+          "return_pct": 0.0
+        }
+      ],
+      "first_trade_entry_utc": "2026-01-15T12:00:00+00:00",
+      "last_trade_exit_utc": "2026-12-01T16:02:00+00:00",
+      "scenario": "STRESS_PLUS_100_PCT"
+    }
+  ],
+  "statistical_audit": {
+    "audit_timestamp_utc": "2026-12-03T06:06:11.202954+00:00",
+    "total_trades": 134,
+    "ljung_box_autocorrelation_audit": {
+      "is_valid": true,
+      "sample_size": 134,
+      "raw_returns": {
+        "5": {
+          "series_type": "raw_returns",
+          "q_stat": 6.4851,
+          "df": 5,
+          "p_value": 0.26183,
+          "reject_null": false,
+          "interpretation": "No statistically significant serial dependence detected at lag 5 (p=0.2618 >= 0.05). Cannot reject H0."
+        },
+        "10": {
+          "series_type": "raw_returns",
+          "q_stat": 10.0738,
+          "df": 10,
+          "p_value": 0.43404,
+          "reject_null": false,
+          "interpretation": "No statistically significant serial dependence detected at lag 10 (p=0.4340 >= 0.05). Cannot reject H0."
+        },
+        "15": {
+          "series_type": "raw_returns",
+          "q_stat": 15.369,
+          "df": 15,
+          "p_value": 0.42518,
+          "reject_null": false,
+          "interpretation": "No statistically significant serial dependence detected at lag 15 (p=0.4252 >= 0.05). Cannot reject H0."
+        },
+        "20": {
+          "series_type": "raw_returns",
+          "q_stat": 24.8264,
+          "df": 20,
+          "p_value": 0.20816,
+          "reject_null": false,
+          "interpretation": "No statistically significant serial dependence detected at lag 20 (p=0.2082 >= 0.05). Cannot reject H0."
+        }
+      },
+      "absolute_returns": {
+        "5": {
+          "series_type": "absolute_returns",
+          "q_stat": 1.5201,
+          "df": 5,
+          "p_value": 0.91074,
+          "reject_null": false,
+          "interpretation": "No statistically significant serial dependence detected at lag 5 (p=0.9107 >= 0.05). Cannot reject H0."
+        },
+        "10": {
+          "series_type": "absolute_returns",
+          "q_stat": 8.4478,
+          "df": 10,
+          "p_value": 0.58518,
+          "reject_null": false,
+          "interpretation": "No statistically significant serial dependence detected at lag 10 (p=0.5852 >= 0.05). Cannot reject H0."
+        },
+        "15": {
+          "series_type": "absolute_returns",
+          "q_stat": 11.1713,
+          "df": 15,
+          "p_value": 0.74036,
+          "reject_null": false,
+          "interpretation": "No statistically significant serial dependence detected at lag 15 (p=0.7404 >= 0.05). Cannot reject H0."
+        },
+        "20": {
+          "series_type": "absolute_returns",
+          "q_stat": 14.8024,
+          "df": 20,
+          "p_value": 0.7876,
+          "reject_null": false,
+          "interpretation": "No statistically significant serial dependence detected at lag 20 (p=0.7876 >= 0.05). Cannot reject H0."
+        }
+      },
+      "squared_returns": {
+        "5": {
+          "series_type": "squared_returns",
+          "q_stat": 2.1671,
+          "df": 5,
+          "p_value": 0.82557,
+          "reject_null": false,
+          "interpretation": "No statistically significant serial dependence detected at lag 5 (p=0.8256 >= 0.05). Cannot reject H0."
+        },
+        "10": {
+          "series_type": "squared_returns",
+          "q_stat": 11.1636,
+          "df": 10,
+          "p_value": 0.34491,
+          "reject_null": false,
+          "interpretation": "No statistically significant serial dependence detected at lag 10 (p=0.3449 >= 0.05). Cannot reject H0."
+        },
+        "15": {
+          "series_type": "squared_returns",
+          "q_stat": 13.2362,
+          "df": 15,
+          "p_value": 0.58406,
+          "reject_null": false,
+          "interpretation": "No statistically significant serial dependence detected at lag 15 (p=0.5841 >= 0.05). Cannot reject H0."
+        },
+        "20": {
+          "series_type": "squared_returns",
+          "q_stat": 15.9457,
+          "df": 20,
+          "p_value": 0.71999,
+          "reject_null": false,
+          "interpretation": "No statistically significant serial dependence detected at lag 20 (p=0.7200 >= 0.05). Cannot reject H0."
+        }
+      },
+      "has_linear_dependence": false,
+      "has_volatility_clustering": false,
+      "statistical_disclaimer": "STATISTICAL DISCLAIMER: A non-significant Ljung-Box test fails to reject linear independence, but does NOT prove trade independence. Nonlinear dependencies, regime shifts, or volatility clustering may still exist. Furthermore, statistical significance does not imply economic viability."
+    },
+    "stationary_block_bootstrap_audit": {
+      "is_valid": true,
+      "sample_size": 134,
+      "sample_size_warning": null,
+      "average_block_length": 7.0,
+      "num_resamples": 10000,
+      "seed": 42,
+      "pnl_is_dollars": true,
+      "annualization_factor": null,
+      "net_pnl_ci": {
+        "mean": 127.04,
+        "median": 122.8,
+        "std": 476.28,
+        "ci_90_lower": -642.46,
+        "ci_90_upper": 918.88,
+        "ci_95_lower": -792.82,
+        "ci_95_upper": 1073.66
+      },
+      "max_drawdown_pct_ci": {
+        "mean": 5.27,
+        "median": 4.83,
+        "std": 2.09,
+        "ci_90_lower": 2.73,
+        "ci_90_upper": 9.29,
+        "ci_95_lower": 2.46,
+        "ci_95_upper": 10.53
+      },
+      "max_drawdown_usd_ci": {
+        "mean": 542.43,
+        "median": 497.64,
+        "std": 210.81,
+        "ci_90_lower": 289.86,
+        "ci_90_upper": 945.86,
+        "ci_95_lower": 259.52,
+        "ci_95_upper": 1072.06
+      },
+      "sharpe_ci": {
+        "mean": 0.0171,
+        "median": 0.0178,
+        "std": 0.0692,
+        "ci_90_lower": -0.0974,
+        "ci_90_upper": 0.1297,
+        "ci_95_lower": -0.1203,
+        "ci_95_upper": 0.1518
+      }
+    },
+    "bootstrap_block_length_sensitivity": {
+      "tested_block_lengths": [
+        5,
+        7,
+        10,
+        15
+      ],
+      "sensitivity": {
+        "block_length_5": {
+          "block_length": 5,
+          "net_pnl_95_ci": [
+            -834.81,
+            1102.11
+          ],
+          "max_dd_pct_95_ci": [
+            2.47,
+            10.92
+          ],
+          "sharpe_95_ci": [
+            -0.1265,
+            0.1541
+          ]
+        },
+        "block_length_7": {
+          "block_length": 7,
+          "net_pnl_95_ci": [
+            -785.14,
+            1059.04
+          ],
+          "max_dd_pct_95_ci": [
+            2.47,
+            10.52
+          ],
+          "sharpe_95_ci": [
+            -0.1191,
+            0.151
+          ]
+        },
+        "block_length_10": {
+          "block_length": 10,
+          "net_pnl_95_ci": [
+            -739.38,
+            1007.88
+          ],
+          "max_dd_pct_95_ci": [
+            2.46,
+            9.89
+          ],
+          "sharpe_95_ci": [
+            -0.112,
+            0.1415
+          ]
+        },
+        "block_length_15": {
+          "block_length": 15,
+          "net_pnl_95_ci": [
+            -674.07,
+            935.17
+          ],
+          "max_dd_pct_95_ci": [
+            2.59,
+            9.45
+          ],
+          "sharpe_95_ci": [
+            -0.1026,
+            0.1324
+          ]
+        }
+      },
+      "methodology": "Politis-Romano Stationary Block Bootstrap sensitivity analysis."
+    },
+    "deflated_sharpe_ratio_audit": {
+      "is_valid": true,
+      "sample_size": 134,
+      "estimated_sharpe": 0.0184,
+      "skewness": 0.604,
+      "kurtosis": 1.5359,
+      "sharpe_std_error": 0.0862,
+      "benchmark_sharpe": 0.0,
+      "probabilistic_sharpe_ratio": 0.5844,
+      "multiple_testing_trials_k": 1,
+      "expected_max_sharpe_null_sr0": 0.0,
+      "deflated_sharpe_ratio": 0.5844,
+      "is_statistically_significant_5pct": false,
+      "interpretation": "NOT statistically significant after selection bias correction (DSR=0.5844 < 0.95, k=1). Likely data-mining artifact.",
+      "viability_warning": "ECONOMIC VIABILITY WARNING: A statistically significant DSR proves only that the Sharpe ratio exceeds random trial expectation under assumptions; it does NOT guarantee profitability after real-world broker execution friction, slippage, and swap costs."
+    },
+    "reporting_principles": [
+      "1. Statistical significance does not equal economic profitability.",
+      "2. Non-rejection of Ljung-Box H0 does not prove trade independence.",
+      "3. High-frequency zero-return compression invalidates Gaussian annualization.",
+      "4. Selection bias across multiple backtests requires Deflated Sharpe adjustments."
+    ]
+  },
+  "acceptance_evaluation": {
+    "classification": "FAILED_OUT_OF_SAMPLE_ACCEPTANCE",
+    "phase2_acceptance_gates": {
+      "dataset_complete_pass": true,
+      "sample_size_ge_30_pass": true,
+      "npf_ge_1_25_pass": false,
+      "positive_expectancy_pass": true,
+      "max_drawdown_le_15_pct_pass": true
+    },
+    "subphase_7_5_reference_gates": {
+      "npf_ge_1_30_pass": false,
+      "expectancy_ge_5_00_pass": false,
+      "win_rate_ge_40_pct_pass": false
+    }
+  },
+  "artifacts": {
+    "trades_csv": "D:\\Ibrahim\\XAUUSD_Algo_Trading\\data\\historical\\backtest_results\\phase2_2026_oos\\candidate_c_2026_oos_trades.csv",
+    "report_json": "D:\\Ibrahim\\XAUUSD_Algo_Trading\\data\\historical\\backtest_results\\phase2_2026_oos\\candidate_c_2026_oos_report.json",
+    "report_md": "D:\\Ibrahim\\XAUUSD_Algo_Trading\\data\\historical\\backtest_results\\phase2_2026_oos\\candidate_c_2026_oos_validation_report.md"
+  }
+}

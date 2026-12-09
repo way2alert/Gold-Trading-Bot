@@ -1,0 +1,179 @@
+{
+  "status": "COMPLETED",
+  "acquisition_period": "2023-01-09 to 2023-01-13",
+  "symbol": "XAUUSD",
+  "total_days": 5,
+  "planned_requests": 10,
+  "total_requests": 10,
+  "paused_by_rate_limit": false,
+  "rate_limit_pause_details": null,
+  "checkpoint_path": "C:\\XAUUSD_Algo_Trading_FULL_20261203\\data\\historical\\dukascopy_2019_2023_pilot\\2023\\manifests\\pause_checkpoint_pilot_2023.json",
+  "state_breakdown": {
+    "SUCCESS_ACTIVE": 10,
+    "EXPECTED_CLOSURE": 0,
+    "ANOMALOUS_404": 0,
+    "EMPTY_PAYLOAD": 0,
+    "CORRUPTED_PAYLOAD": 0,
+    "RATE_LIMITED_429": 0,
+    "HTTP_OR_NETWORK_ERROR": 0
+  },
+  "deduplication": {
+    "bid_duplicates_removed": 0,
+    "ask_duplicates_removed": 0,
+    "recovered_corrupt_cache_count": 0
+  },
+  "anomalous_404_details": [],
+  "failed_request_details": [],
+  "datasets": {
+    "canonical_bid_3dec": {
+      "path": "C:\\XAUUSD_Algo_Trading_FULL_20261203\\data\\historical\\dukascopy_2019_2023_pilot\\2023\\normalized_csv\\pilot_2023\\xauusd_m1_bid_20230109_20230113.csv",
+      "bars_count": 6840,
+      "sha256": "bfccc1e3f188949ee0c4c9e24f737bf2ae0e8f437e523aa1b7eb4bc33a923e4c"
+    },
+    "canonical_ask_3dec": {
+      "path": "C:\\XAUUSD_Algo_Trading_FULL_20261203\\data\\historical\\dukascopy_2019_2023_pilot\\2023\\normalized_csv\\pilot_2023\\xauusd_m1_ask_20230109_20230113.csv",
+      "bars_count": 6840,
+      "sha256": "7b9d16813e335997991df5e05c3bb730862006debe111d107ec9169b36c7b7b9"
+    },
+    "display_bid_2dec": {
+      "path": "C:\\XAUUSD_Algo_Trading_FULL_20261203\\data\\historical\\dukascopy_2019_2023_pilot\\2023\\normalized_csv\\display\\xauusd_m1_bid_pilot_2023_display_2dec.csv",
+      "sha256": "0dc6f02e8d33a3895aafb2304cc060880a2e1a99fbb214415f4da0dda879693b"
+    },
+    "display_ask_2dec": {
+      "path": "C:\\XAUUSD_Algo_Trading_FULL_20261203\\data\\historical\\dukascopy_2019_2023_pilot\\2023\\normalized_csv\\display\\xauusd_m1_ask_pilot_2023_display_2dec.csv",
+      "sha256": "718cde25e9351a30ade6852ebb159f8ce21a16f8cec19ffd78c5c2f713ef21f7"
+    }
+  },
+  "requests_log": [
+    {
+      "url": "http://datafeed.dukascopy.com/datafeed/XAUUSD/2023/00/09/BID_candles_min_1.bi5",
+      "date": "2023-01-09",
+      "side": "BID",
+      "filename": "XAUUSD_2023_00_09_BID_candles_min_1.bi5",
+      "status_code": 200,
+      "request_state": "SUCCESS_ACTIVE",
+      "compressed_bytes": 15383,
+      "sha256_compressed": "ae880343d769e3aba4e0c2501bda5d51508c17f894142f35651fa0d5c7022833",
+      "was_cached": false,
+      "recovered_corrupt_cache": false,
+      "downloaded_at_utc": "2026-12-03T18:43:49.786897+00:00"
+    },
+    {
+      "url": "http://datafeed.dukascopy.com/datafeed/XAUUSD/2023/00/09/ASK_candles_min_1.bi5",
+      "date": "2023-01-09",
+      "side": "ASK",
+      "filename": "XAUUSD_2023_00_09_ASK_candles_min_1.bi5",
+      "status_code": 200,
+      "request_state": "SUCCESS_ACTIVE",
+      "compressed_bytes": 15561,
+      "sha256_compressed": "cd3b1b75f01fbc2618357d3c8ee0e4c2ede3a6b4223434ffc65a4712121e89de",
+      "was_cached": false,
+      "recovered_corrupt_cache": false,
+      "downloaded_at_utc": "2026-12-03T18:43:57.664708+00:00"
+    },
+    {
+      "url": "http://datafeed.dukascopy.com/datafeed/XAUUSD/2023/00/10/BID_candles_min_1.bi5",
+      "date": "2023-01-10",
+      "side": "BID",
+      "filename": "XAUUSD_2023_00_10_BID_candles_min_1.bi5",
+      "status_code": 200,
+      "request_state": "SUCCESS_ACTIVE",
+      "compressed_bytes": 15320,
+      "sha256_compressed": "78af5c7a13a46170ca857ae3f71bad307b00b51458569670fb6fafa8ae4b0a2b",
+      "was_cached": false,
+      "recovered_corrupt_cache": false,
+      "downloaded_at_utc": "2026-12-03T18:44:04.335645+00:00"
+    },
+    {
+      "url": "http://datafeed.dukascopy.com/datafeed/XAUUSD/2023/00/10/ASK_candles_min_1.bi5",
+      "date": "2023-01-10",
+      "side": "ASK",
+      "filename": "XAUUSD_2023_00_10_ASK_candles_min_1.bi5",
+      "status_code": 200,
+      "request_state": "SUCCESS_ACTIVE",
+      "compressed_bytes": 15354,
+      "sha256_compressed": "a4660a19f9c6ae3c979c50eb16630d400b6e3086bcbd4be7b23a9851edd6f83a",
+      "was_cached": false,
+      "recovered_corrupt_cache": false,
+      "downloaded_at_utc": "2026-12-03T18:44:10.770070+00:00"
+    },
+    {
+      "url": "http://datafeed.dukascopy.com/datafeed/XAUUSD/2023/00/11/BID_candles_min_1.bi5",
+      "date": "2023-01-11",
+      "side": "BID",
+      "filename": "XAUUSD_2023_00_11_BID_candles_min_1.bi5",
+      "status_code": 200,
+      "request_state": "SUCCESS_ACTIVE",
+      "compressed_bytes": 15223,
+      "sha256_compressed": "a970c6774ae36e32d6baa71330061f13c292e0770f9afb06ad2445dc2d478a81",
+      "was_cached": false,
+      "recovered_corrupt_cache": false,
+      "downloaded_at_utc": "2026-12-03T18:44:17.928629+00:00"
+    },
+    {
+      "url": "http://datafeed.dukascopy.com/datafeed/XAUUSD/2023/00/11/ASK_candles_min_1.bi5",
+      "date": "2023-01-11",
+      "side": "ASK",
+      "filename": "XAUUSD_2023_00_11_ASK_candles_min_1.bi5",
+      "status_code": 200,
+      "request_state": "SUCCESS_ACTIVE",
+      "compressed_bytes": 15383,
+      "sha256_compressed": "010f8ec6743dd5466a598cfd30298a035324b7ad3ecd677390a0bd24a1763714",
+      "was_cached": false,
+      "recovered_corrupt_cache": false,
+      "downloaded_at_utc": "2026-12-03T18:44:29.016354+00:00"
+    },
+    {
+      "url": "http://datafeed.dukascopy.com/datafeed/XAUUSD/2023/00/12/BID_candles_min_1.bi5",
+      "date": "2023-01-12",
+      "side": "BID",
+      "filename": "XAUUSD_2023_00_12_BID_candles_min_1.bi5",
+      "status_code": 200,
+      "request_state": "SUCCESS_ACTIVE",
+      "compressed_bytes": 15418,
+      "sha256_compressed": "5a4efa14a4a3da4d981e0b83f0ef94edb777972cc21f3f1006360292c9391260",
+      "was_cached": false,
+      "recovered_corrupt_cache": false,
+      "downloaded_at_utc": "2026-12-03T18:44:34.917446+00:00"
+    },
+    {
+      "url": "http://datafeed.dukascopy.com/datafeed/XAUUSD/2023/00/12/ASK_candles_min_1.bi5",
+      "date": "2023-01-12",
+      "side": "ASK",
+      "filename": "XAUUSD_2023_00_12_ASK_candles_min_1.bi5",
+      "status_code": 200,
+      "request_state": "SUCCESS_ACTIVE",
+      "compressed_bytes": 15332,
+      "sha256_compressed": "079a944f8ed079e553e93cd1e0830f06b94fdabcea5dc93eb05c9d5387ab0ea4",
+      "was_cached": false,
+      "recovered_corrupt_cache": false,
+      "downloaded_at_utc": "2026-12-03T18:44:40.820389+00:00"
+    },
+    {
+      "url": "http://datafeed.dukascopy.com/datafeed/XAUUSD/2023/00/13/BID_candles_min_1.bi5",
+      "date": "2023-01-13",
+      "side": "BID",
+      "filename": "XAUUSD_2023_00_13_BID_candles_min_1.bi5",
+      "status_code": 200,
+      "request_state": "SUCCESS_ACTIVE",
+      "compressed_bytes": 15127,
+      "sha256_compressed": "ec0f88fef3234f122dda7a9d50a0f42c0ae7510a736c91a6ed7df35ba95e122d",
+      "was_cached": false,
+      "recovered_corrupt_cache": false,
+      "downloaded_at_utc": "2026-12-03T18:44:46.736167+00:00"
+    },
+    {
+      "url": "http://datafeed.dukascopy.com/datafeed/XAUUSD/2023/00/13/ASK_candles_min_1.bi5",
+      "date": "2023-01-13",
+      "side": "ASK",
+      "filename": "XAUUSD_2023_00_13_ASK_candles_min_1.bi5",
+      "status_code": 200,
+      "request_state": "SUCCESS_ACTIVE",
+      "compressed_bytes": 15058,
+      "sha256_compressed": "ad1ff9360c473ae68cba2270211e170789350257bf29b1a5a9cf29655a57e58b",
+      "was_cached": false,
+      "recovered_corrupt_cache": false,
+      "downloaded_at_utc": "2026-12-03T18:44:52.889161+00:00"
+    }
+  ]
+}

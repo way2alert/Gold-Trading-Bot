@@ -1,0 +1,11 @@
+Year,Cost_Component,USD_Per_Ounce,Points_Approved_Scale,Cost_Per_0_01_Lot_USD,Status,Notes
+2024,Mean Bid-Ask Spread,0.3844,38.44,0.3844,VERIFIED_CANONICAL_DATA,"Observed empirical mean from 355,892 candles"
+2024,Round-Turn Commission,0.05,5.0,0.05,VERIFIED_APPROVED_ASSUMPTION,$5.00 per standard lot round-turn
+2024,Simulated Round-Turn Slippage,0.1,10.0,0.1,VERIFIED_APPROVED_ASSUMPTION,5 points ($0.05) adverse entry + 5 points ($0.05) adverse exit
+2024,Total Mean Round-Turn Hurdle,0.5344,53.44,0.5344,VERIFIED_RECONCILED,Zero double counting: Spread(0.3844) + Comm(0.05) + Slip(0.10)
+2025,Mean Bid-Ask Spread,0.6158,61.58,0.6158,VERIFIED_CANONICAL_DATA,"Observed empirical mean from 354,435 candles"
+2025,Round-Turn Commission,0.05,5.0,0.05,VERIFIED_APPROVED_ASSUMPTION,$5.00 per standard lot round-turn
+2025,Simulated Round-Turn Slippage,0.1,10.0,0.1,VERIFIED_APPROVED_ASSUMPTION,5 points ($0.05) adverse entry + 5 points ($0.05) adverse exit
+2025,Total Mean Round-Turn Hurdle,0.7658,76.58,0.7658,VERIFIED_RECONCILED,Zero double counting: Spread(0.6158) + Comm(0.05) + Slip(0.10)
+2024_2025,Overnight Swap (Long),0.15,15.0,0.15,EXPLICITLY_UNVERIFIED,Hypothetical retail financing -$15/std lot/night (-$0.15/0.01 lot)
+2024_2025,Overnight Swap (Short),-0.05,-5.0,-0.05,EXPLICITLY_UNVERIFIED,Hypothetical retail financing +$5/std lot/night (+$0.05/0.01 lot)

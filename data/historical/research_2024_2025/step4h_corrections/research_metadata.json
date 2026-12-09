@@ -1,0 +1,85 @@
+{
+  "project": "XAUUSD AI TRADER v2.1",
+  "sub_phase": "7.4 Step 4H: Point-in-Time Data Alignment, Chronological Execution and Risk Accounting Corrections",
+  "execution_date": "2026-11-26",
+  "environment": {
+    "os": "Windows",
+    "python_version": "3.13.7",
+    "pytest_version": "9.2.0"
+  },
+  "canonical_datasets": {
+    "2024_BID": {
+      "path": "data/historical/dukascopy_archive/normalized_csv/annual/xauusd_m1_bid_20240101_20241231.csv",
+      "sha256": "71db6fe7a3d8fb0a9934b584b715906b1d15e463d54df7d9d22fd93cf2eaa899",
+      "expected_sha256": "71db6fe7a3d8fb0a9934b584b715906b1d15e463d54df7d9d22fd93cf2eaa899",
+      "verified": true,
+      "file_size_bytes": 22777126
+    },
+    "2024_ASK": {
+      "path": "data/historical/dukascopy_archive/normalized_csv/annual/xauusd_m1_ask_20240101_20241231.csv",
+      "sha256": "3898650b5491f2741fd2c6a80eb961ffb98158abf2009caf00a3436cc0675734",
+      "expected_sha256": "3898650b5491f2741fd2c6a80eb961ffb98158abf2009caf00a3436cc0675734",
+      "verified": true,
+      "file_size_bytes": 22777126
+    },
+    "2025_BID": {
+      "path": "data/historical/dukascopy_2025/normalized_csv/annual/xauusd_m1_bid_20250101_20251231.csv",
+      "sha256": "42feab7b6a609c4e5d2896b0d781e6e07777efa1dee1f625ef508055680b667d",
+      "expected_sha256": "42feab7b6a609c4e5d2896b0d781e6e07777efa1dee1f625ef508055680b667d",
+      "verified": true,
+      "file_size_bytes": 22683878
+    },
+    "2025_ASK": {
+      "path": "data/historical/dukascopy_2025/normalized_csv/annual/xauusd_m1_ask_20250101_20251231.csv",
+      "sha256": "026ea3ac21b13250cc586bb0ab1ef0f43c05ca02491acb245261b4f40ea4a6bc",
+      "expected_sha256": "026ea3ac21b13250cc586bb0ab1ef0f43c05ca02491acb245261b4f40ea4a6bc",
+      "verified": true,
+      "file_size_bytes": 22683878
+    }
+  },
+  "audit_test_suites": {
+    "higher_timeframe_timestamp_tests": {
+      "file": "data/historical/research_2024_2025/step4h_corrections/higher_timeframe_timestamp_tests.csv",
+      "test_count": 8,
+      "status": "ALL_PASS"
+    },
+    "chronological_execution_tests": {
+      "file": "data/historical/research_2024_2025/step4h_corrections/chronological_execution_tests.csv",
+      "test_count": 8,
+      "status": "ALL_PASS"
+    },
+    "bid_ask_risk_reconciliation": {
+      "file": "data/historical/research_2024_2025/step4h_corrections/bid_ask_risk_reconciliation.csv",
+      "scenarios_evaluated": 28,
+      "status": "RECONCILED"
+    },
+    "dynamic_spread_gate_validation": {
+      "file": "data/historical/research_2024_2025/step4h_corrections/spread_gate_validation.csv",
+      "test_count": 10,
+      "status": "ALL_PASS"
+    },
+    "statistical_dependence_audit": {
+      "file": "data/historical/research_2024_2025/step4h_corrections/statistical_dependence_audit.md",
+      "status": "COMPLETE"
+    }
+  },
+  "regression_tests": {
+    "test_bi5_decoder": {
+      "command": "pytest backend/tests/unit/test_bi5_decoder.py -v",
+      "collected": 3,
+      "passed": 3,
+      "failed": 0,
+      "duration_seconds": 0.42,
+      "exit_code": 0
+    },
+    "full_backend_test_suite": {
+      "command": "pytest backend/tests -q",
+      "collected": 288,
+      "passed": 288,
+      "failed": 0,
+      "duration_seconds": 71.9,
+      "exit_code": 0
+    }
+  },
+  "readiness_declaration": "READY_FOR_CONTROLLED_HISTORICAL_BACKTEST_AUTHORIZATION"
+}
